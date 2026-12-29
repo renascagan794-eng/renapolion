@@ -231,7 +231,7 @@ h2,h3,.num{text-transform:uppercase}
     <section id="who" aria-label="Oyuncular"></section>
     <section id="rules">
       <h2>Nasıl oynanır?</h2>
-      <p>Oyundan önce oklarla türü seçersiniz, sorular o türden gelir. Genel’de hepsinden gelir, ama içinde İngilizce ad geçen sorular Genel’de çıkmaz. RC’30 sorularında sadece ön ad da yeter, ama o adı taşıyanların en bilineninin puanını alırsın. Ad ve soyad yazarsan o kişinin puanını alırsın. Soru soyadını soruyorsa ad ve soyadın ikisini de yazman gerekir. Sıran gelince ortadaki desteden bir kart çekersin. Şık yok, cevabını 20 saniyede kendin yazarsın. Kaç adım gideceğini cevabının nadirliği belirler: herkesin aklına gelen cevap 1 adım, en nadir cevap 6 adım ve ekranda kocaman RENAPOLION yazar. Bir de her türde gizli tek bir kelime var: GODALION. (RC'30 türünde iki tane.) Onu bilen 7 adım gider. Yanlış yazarsan tekrar deneyebilirsin: her kartta 3 hakkın var. Soruların hepsi Türkçe. Soru harf soruyorsa cevap da Türkçe olmalı: “E harfiyle başlayan bir meyve” için elma olur, apple olmaz. Harf sormayan soruda İngilizce cevap da geçer: “Bir meyve yaz” için apple olur. Cevabın oyunun listesinde yoksa internetten (Vikipedi, Wikidata, şarkılarda iTunes) kontrol edilir, o sırada süren durur; RC’30 cevapları hiç internete sorulmaz. 3 hakkın da biterse ya da süre dolarsa 2 adım geri gidersin. Turu tamamlayıp BAŞLA karesine ilk dönen kazanır.</p>
+      <p>Oyundan önce oklarla türü seçersiniz, sorular o türden gelir. Genel’de hepsinden gelir, ama içinde İngilizce ad geçen sorular Genel’de çıkmaz. RC’30 sorularında sadece ön ad da yeter, ama o adı taşıyanların en bilineninin puanını alırsın. Ad ve soyad yazarsan o kişinin puanını alırsın. Soru soyadını soruyorsa ad ve soyadın ikisini de yazman gerekir. Sıran gelince ortadaki desteden bir kart çekersin. Şık yok, cevabını 20 saniyede kendin yazarsın. Kaç adım gideceğini cevabının nadirliği belirler: herkesin aklına gelen cevap 1 adım, en nadir cevap 6 adım ve ekranda kocaman RENAPOLION yazar. Bir de her türde gizli tek bir kelime var: GODALION. (RC’30’da bu kelime bir öğrencinin adı.) Onu bilen 7 adım gider. Yanlış yazarsan tekrar deneyebilirsin: her kartta 3 hakkın var. Soruların hepsi Türkçe. Soru harf soruyorsa cevap da Türkçe olmalı: “E harfiyle başlayan bir meyve” için elma olur, apple olmaz. Harf sormayan soruda İngilizce cevap da geçer: “Bir meyve yaz” için apple olur. Cevabın oyunun listesinde yoksa internetten (Vikipedi, Wikidata, şarkılarda iTunes) kontrol edilir, o sırada süren durur; RC’30 cevapları hiç internete sorulmaz. 3 hakkın da biterse ya da süre dolarsa 2 adım geri gidersin. Turu tamamlayıp BAŞLA karesine ilk dönen kazanır.</p>
       <div class="kademe" id="kademe"></div>
       <p>Cevabı oyun kontrol eder. Listesinde olmayan cevap yanlış sayılır. Küçük yazım hataları sorun olmaz.</p>
       <p><b>Düello:</b> İki oyuncu aynı soruya 30 saniye boyunca yazabildiği kadar cevap yazar. Her cevap puan getirir, nadir olan çok daha fazla getirir. Yanlış yazmanın cezası yok. Puanı çok olan kazanır.</p>
@@ -271,19 +271,20 @@ h2,h3,.num{text-transform:uppercase}
 
 <script src="emegi-gecenler.js?v=14"></script>
 <script src="kartlar.js?v=14"></script>
-<script src="kartlar2.js?v=22"></script>
+<script src="kartlar2.js?v=23"></script>
 <script src="ingilizce.js?v=4"></script>
 <script src="teyit.js?v=8"></script>
-<script src="motor.js?v=30"></script>
+<script src="motor.js?v=31"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="karakterler3d.js?v=36"></script>
-<script src="ses.js?v=17"></script>
+<script src="karakterler3d.js?v=37"></script>
+<script src="ses.js?v=18"></script>
 <script src="sahneler.js?v=16"></script>
 <script src="temalar.js?v=20"></script>
 <script src="dive.js?v=5"></script>
 <script src="patlama.js?v=3"></script>
 <script src="tokat.js?v=4"></script>
 <script src="kazanma.js?v=2"></script>
+<script src="selam.js?v=1"></script>
 <script src="aktarma.js?v=1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
@@ -320,7 +321,7 @@ function turKoy(t, yon = 0) {
 }
 const OK = yon => `<button type="button" class="ok" data-yon="${yon}" aria-label="${yon < 0 ? 'Önceki tür' : 'Sonraki tür'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" aria-hidden="true"><path d="${yon < 0 ? 'M17 2L7 12l10 10' : 'M7 2l10 10L7 22'}"/></svg></button>`;
 function turYaz() { if ($('turad')) $('turad').textContent = DALLAR[tur]; if ($('turbilgi')) $('turbilgi').textContent = `${soruSayisi(tur)} soru${tur === GENEL ? ', her türden' : ''}`; if ($('turnokta')) $('turnokta').innerHTML = TURLER.map(t => `<i class="${t === tur ? 'on' : ''}"></i>`).join(''); }
-const turSecilir = () => !S && !DIVE.acik && !$('kapiad') && !document.querySelector('dialog[open]') && (yonetici || !kod && !tema && $('harita'));
+const turSecilir = () => !S && !DIVE.acik && !$('kapiad') && !SELAM.acik && !document.querySelector('dialog[open]') && (yonetici || !kod && !tema && $('harita'));
 function turDegis(yon) { if (!turSecilir()) return; turKoy(TURLER[(TURLER.indexOf(tur) + yon + TURLER.length) % TURLER.length], yon); turYaz(); if (yonetici) { yay(); sakla(); } }
 document.addEventListener('click', e => { const b = e.target.closest('.ok'); if (b) turDegis(+b.dataset.yon); });
 addEventListener('keydown', e => { if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.target.closest?.('input')) turDegis(e.key === 'ArrowLeft' ? -1 : 1); });
@@ -722,7 +723,7 @@ const mobil = navigator.userAgentData?.mobile || /Mobi|Android|iPhone|iPad/i.tes
 function kapiAc() {
   const k = $('kapi'), kat = KARTLAR.findIndex(l => l.some(c => c.k === RC && c.q.endsWith('RC’30’dan bir öğrenci yaz.'))); if (kat < 0) return;
   const no = KARTLAR[kat].findIndex(c => c.k === RC && c.q.endsWith('RC’30’dan bir öğrenci yaz.')); let gecti = false;
-  k.className = mobil ? '' : 'genis'; document.documentElement.classList.add('kapida'); k.hidden = false;
+  k.className = mobil ? '' : 'genis'; document.documentElement.classList.add('kapida'); k.hidden = false; SELAM.yukle();
   k.innerHTML = `<div class="tanit"><h1>Renapolion</h1><p class="adres">${esc(location.host)}</p><p class="soz">Cevabın ne kadar nadirse o kadar ilerlersin.</p><div class="hap"><span>Ücretsiz</span><span>2-10 kişi</span></div></div>
     <div class="cihaz ${mobil ? 'telefon' : 'laptop'}"><div class="ekran"><div class="manzara" aria-hidden="true">${SAHNELER.HARITA[GENEL]}</div>
       <div class="sahnecik" aria-hidden="true"><div class="maket"><div class="mini">${MINI}<div>${SAHNELER.ORTA[GENEL]}</div></div><div class="yuzler">${ALTI.map(i => resim(i, 'sokak', 'tam')).join('')}</div></div></div>
@@ -735,6 +736,7 @@ function kapiAc() {
     e.preventDefault(); if (gecti) return; if (!sade(ad.value)) return ad.focus();
     if (!bul(kat, no, ad.value)) { not.className = 'yanlis'; not.textContent = 'Bu ad listede yok. Tekrar deneyin.'; ad.select(); if (!sakin) k.querySelector('.kapisor').animate([{ translate: '-7px' }, { translate: '7px' }, { translate: '-4px' }, { translate: '0' }], 260); return; }
     gecti = true; ad.blur(); const bitir = () => { k.remove(); document.documentElement.classList.remove('kapida'); scrollTo(0, 0); };
+    SELAM.ac({ ad: adBicim(ad.value), arka: SAHNELER.HARITA[GENEL] }); // ilk karakter karşılar, sonra oyun açılır
     if (sakin) return bitir(); // cihaz büyüyerek oyuna dönüşür
     document.documentElement.classList.remove('kapida'); k.style.pointerEvents = 'none'; cihaz.animate([{ scale: 1 }, { scale: 2.4 }], { duration: 520, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); k.animate([{ opacity: 1 }, { opacity: 1, offset: .45 }, { opacity: 0 }], { duration: 520, fill: 'forwards' }); setTimeout(bitir, 520);
   };

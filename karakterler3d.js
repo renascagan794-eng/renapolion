@@ -444,6 +444,24 @@ const UC = (() => {
     cizer.setViewport(0, 0, w, h); cizer.setScissor(0, 0, w, h); cizer.clear(); cizer.render(sahne, kamera); A.kok.visible = B.kok.visible = u.visible = false; A.kok.position.x = B.kok.position.x = 0; gizle.forEach(e => e.visible = true);
     const x = c.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cizer.domElement, 0, BOY - h, w, h, 0, 0, w, h);
   }
+  // Giriş töreni: karakter uzaktan kameraya yürür, el sallar ve konuşur. agiz: 0-1 ağzın açıklığı
+  function agizKur(k) {
+    if (k.konus) return k.konus; k.kok.updateMatrixWorld(true); const g = grup(k.kafa), yuz = (x, y) => { const p = k.kafa.localToWorld(V(x, y, 3)), q = k.kafa.localToWorld(V(x, y, 0)), r = new T.Raycaster(p, q.sub(p).normalize()); r.layers.enableAll(); const a = []; k.kafa.traverse(e => { if (e.isMesh) a.push(e); }); const v = r.intersectObjects(a)[0]; return v ? k.kafa.worldToLocal(v.point.clone()).z : .5; };
+    const Y = -.335, z = yuz(0, Y - .02), ic = new T.MeshBasicMaterial({ color: renk('#2a0c10') }), dis = M('#f1ece4', .35), dil = M('#a8484c', .5), dud = M('#a3604f', .5);
+    g.position.set(0, Y - .005, z - .012); const oyuk = ekle(g, top(1), ic), ust = ekle(g, top(1), dis), alt = ekle(g, top(1), dil), cerceve = ekle(g, new T.TorusGeometry(1, .17, 12, 40), dud); return k.konus = { g, oyuk, ust, alt, cerceve };
+  }
+  function selam(c, kisi, t, agiz) { // t: saniye. 0-1.1 yürür, .9-2.6 el sallar
+    const o = Math.min(devicePixelRatio || 1, 2), q = Math.min(1, 1280 / (c.clientWidth * o), 900 / (c.clientHeight * o)), w = Math.round(c.clientWidth * o * q), h = Math.round(c.clientHeight * o * q); if (!w || !h) return;
+    if (BOY !== 900) { BOY = 900; cizer.setSize(1280, 900, false); } if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    const k = al(kisi), s = Math.sin, yur = 1 - yum(.85, 1.15, t), gel = yum(0, 1.15, t), sal = yum(.9, 1.25, t) * (1 - yum(2.4, 2.9, t)), an = yum(2.7, 3.1, t); poz(k, 'tam', t, 0); if (k.kafa.parent !== k.g) k.g.add(k.kafa); k.kok.position.set(0, 0, 0); k.kok.rotation.y = 0;
+    const m = agizKur(k), a = min(1, agiz), G = .152 - .03 * a, H = .012 + .058 * a; m.g.visible = a > .04; m.oyuk.scale.set(G, H, .02); m.oyuk.position.set(0, -H * .5, 0); m.ust.scale.set(G * .8, H * .34, .012); m.ust.position.set(0, H * .1, .016); m.alt.scale.set(G * .55, H * .3, .012); m.alt.position.set(0, -H * 1.12, .014); m.cerceve.scale.set(G, H * 1.08, .16); m.cerceve.position.set(0, -H * .5, .012);
+    const ad = s(t * 10) * .5 * yur; k.bacL.rotation.x = ad; k.bacR.rotation.x = -ad; k.g.position.y = abs(s(t * 10)) * .05 * yur; k.kok.rotation.y = s(t * 1.3) * .07;
+    k.kolL.rotation.set(-ad - .75 * an * (.6 + .4 * s(t * 3.1)), 0, -.22 + .1 * an); k.kolR.rotation.set(ad - .7 * an * (.6 + .4 * s(t * 2.7 + 1.5)), 0, .22 + (2.2 + s(t * 11) * .24) * sal); k.kafa.rotation.set(.02 + a * .035 + s(t * 2.1) * .02, s(t * 1.6) * .06, s(t * 1.9) * .035);
+    const gizle = []; for (const e of k.kok.children.slice(0, 2)) if (e.visible) { e.visible = false; gizle.push(e); }
+    const as = w / h, [, yk] = k.yakin, B = max(2.5, 1.9 / as), uz = 1 + 1.5 * (1 - gel), b = B * uz, y = yk - B * .2 - (1 - gel) * .75, z = b / 2 / Math.tan(13 * PI / 180);
+    kamera.aspect = as; kamera.position.set(0, y + z * .02, z); kamera.lookAt(0, y, 0); kamera.updateProjectionMatrix(); k.kok.visible = true; cizer.setViewport(0, 0, w, h); cizer.setScissor(0, 0, w, h); cizer.clear(); cizer.render(sahne, kamera);
+    k.kok.visible = false; m.g.visible = false; gizle.forEach(e => e.visible = true); k.g.position.y = 0; k.bacL.rotation.x = k.bacR.rotation.x = 0; const x = c.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cizer.domElement, 0, BOY - h, w, h, 0, 0, w, h);
+  }
   // Tokat düellosu yandan görünür. o: { a, b: karakter, tur, vuran: 0 | 1 | null, v: vuruşun kaçıncı saniyesi (-1: vuruş yok), yedi: [a, b] kaç tokat yedi, bitti: null | 0 | 1 kazanan, s: bitişin saniyesi }
   // Vuruş .95. saniyede iner. Geriye vurulan yanağın ekrandaki yeri döner.
   const PUDRA = M('#ffffff', .98); let kursu = null; const TOKAT_AN = .95;
@@ -564,5 +582,5 @@ const UC = (() => {
   requestAnimationFrame(dongu);
   // Tür değişince herkes o türün kıyafetini giyer
   let tur = null;
-  return { ciz, al, toren, tokat, seyirciResim, arabaResim, SEYIRCI: taraftar.length, ARABA: ARABA.length, TOKAT_AN, KISILER, get tur() { return tur; }, set tur(t) { tur = t; document.querySelectorAll('canvas.uc').forEach(c => delete c.dataset.cizildi); } };
+  return { ciz, al, toren, selam, tokat, seyirciResim, arabaResim, SEYIRCI: taraftar.length, ARABA: ARABA.length, TOKAT_AN, KISILER, get tur() { return tur; }, set tur(t) { tur = t; document.querySelectorAll('canvas.uc').forEach(c => delete c.dataset.cizildi); } };
 })();

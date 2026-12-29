@@ -107,7 +107,7 @@ function nadirBul(kat, i, metin, yaklasik = false) {
 // Robert Koleji: adlar dosyada yazmaz, kartlarda sadece öğrenci numaraları var. RC_GIZLI: ad + soyadın özeti -> [numara, kademe].
 const ozet = s => { let a = 0xdeadbeef ^ 30, b = 0x41c6ce57 ^ 30; for (let t = 0; t < 400; t++) for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i) + t; a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); a ^= b >>> 15; b ^= a >>> 13; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
 const adBicim = s => String(s).trim().split(/\s+/).map(w => w.charAt(0).toLocaleUpperCase('tr') + w.slice(1).toLocaleLowerCase('tr')).join(' ');
-// RC_GODA: ikinci Godalion olan öğrenci. Uyduğu her soruda 7 kare ilerletir.
+// RC_GODA: Godalion olan öğrenci. Uyduğu her soruda 7 kare ilerletir.
 const godaNo = () => typeof RC_GODA === 'undefined' ? -1 : RC_GODA;
 const rcT = (no, t) => no === godaNo() ? 7 : t;
 function rcBul(kart, metin) {
@@ -133,11 +133,11 @@ function rcTek(kart, metin, k, H, cevabi) {
 }
 let hepsi = null; // elle yazılan kartların bütün cevapları (büyük paketteki on binlerce ad katılırsa sıradan yazım hataları da "başka cevap" sanılır)
 const baskaCevap = k => (hepsi ||= new Set(KARTLAR.flatMap((l, a) => l.flatMap((c, b) => c.paket ? [] : [...cevaplar(a, b).keys()])))).has(k);
-// Godalion: her türde tek bir kelime 7 kare ilerletir. Kelimeler burada açık yazmaz, sadece özetleri durur. RC’30’daki her soruda geçer.
-const GODALION = {"0":"19zb2in8x0rar","2":"1m5wgga9iry2q","3":"zajwp4729osb","4":"1el3n27a8360z","5":"k3iuynaxbtyr","1":"1xyqodd1ntu0qt","6":"6dlfqv14xd9oc","7":"19gpbuqucg1rj"};
+// Godalion: her türde tek bir kelime 7 kare ilerletir. Kelimeler burada açık yazmaz, sadece özetleri durur. RC’30’da gizli kelime yok, Godalion bir öğrenci (RC_GODA).
+const GODALION = {"0":"19zb2in8x0rar","2":"1m5wgga9iry2q","3":"zajwp4729osb","4":"1el3n27a8360z","5":"k3iuynaxbtyr","1":"1xyqodd1ntu0qt","6":"6dlfqv14xd9oc"};
 const godaMi = (ad, g) => ozet(sade(ad)) === g || / /.test(ad) && ozet(sade(ad.split(' ').pop())) === g; // “Carlos …” diye tam adı yazılsa da olur
 function bul(kat, i, metin) {
-  const kart = KARTLAR[kat][i], g = GODALION[kart.k]; if (rcMi(kart) && ozet(sade(metin)) === g) return { t: 7, ad: adBicim(metin), no: -1 };
+  const kart = KARTLAR[kat][i], g = GODALION[kart.k];
   const b = bulHam(kat, i, metin); return b && !rcMi(kart) && godaMi(b.ad, g) ? { t: 7, ad: b.ad } : b;
 }
 // Cevabı Türkçe olması gereken soruda (dil: 'tr') İngilizce kelime mi yazılmış? "Hunter", "apple".

@@ -36,10 +36,10 @@ const SES = (() => {
   // MUZIK: başlık -> [seçim anahtarı, dosya adı]. Seçtiği parça ana ekranda çalar, oyun başlayınca durmaz, biraz, kazanma töreninde bayağı kısılır.
   // iPhone sayfanın ses ayarını dinlemez, orada parçanın kısık kaydına (-kisik) aynı saniyeden geçilir.
   const MUZIK = { 'Kantarlı Hood Trap': [['hood', 'kantarli-hood-trap']], 'Ali Memo House': [['memo', 'ali-memo-house'], ['house2', 'house-2'], ['house3', 'house-3']] }, DOSYA = Object.fromEntries(Object.values(MUZIK).flat()), KISIK = [1, .5, .1], EK = ['', '-kisik', '-cokkisik'], sabit = (() => { const a = new Audio(); a.volume = .5; return a.volume !== .5; })();
-  let secili = 'hood', m = null, calan = '', parca = '', basladi = false, kisik = 0, kis = 0, dene = 0; try { const k = localStorage.getItem('monopalion-muzik'); if (DOSYA[k]) secili = k; } catch {}
+  let secili = 'hood', m = null, calan = '', parca = '', basladi = false, kisik = 0, ozel = false, kis = 0, dene = 0; try { const k = localStorage.getItem('monopalion-muzik'); if (DOSYA[k]) secili = k; } catch {}
   function muzikAyar() {
     clearInterval(kis); if (!basladi) return; if (!acik || document.hidden) return void m?.pause();
-    const ad = DOSYA[secili] + (sabit ? EK[kisik] : '') + '.m4a?v=2', hedef = sabit ? 1 : KISIK[kisik]; if (!m) { m = Object.assign(new Audio(), { loop: true, preload: 'auto' }); m.addEventListener('error', () => { calan = ''; clearTimeout(dene); dene = setTimeout(muzikAyar, 1500); }); } // yükleme takılırsa kendisi yeniden dener
+    const kd = ozel ? 2 : kisik, ad = DOSYA[secili] + (sabit ? EK[kd] : '') + '.m4a?v=2', hedef = sabit ? 1 : KISIK[kd]; if (!m) { m = Object.assign(new Audio(), { loop: true, preload: 'auto' }); m.addEventListener('error', () => { calan = ''; clearTimeout(dene); dene = setTimeout(muzikAyar, 1500); }); } // yükleme takılırsa kendisi yeniden dener
     if (ad !== calan) { const z = parca === secili ? m.currentTime : 0; calan = ad; parca = secili; m.src = ad; m.volume = hedef; if (z) m.addEventListener('loadedmetadata', () => { if (calan === ad) m.currentTime = z; }, { once: true }); }
     else if (m.volume !== hedef) kis = setInterval(() => { const f = hedef - m.volume; m.volume = Math.abs(f) < .04 ? hedef : m.volume + Math.sign(f) * .04; if (m.volume === hedef) clearInterval(kis); }, 60);
     if (m.paused) m.play().catch(() => {}); // ilk dokunuştan önce tarayıcı izin vermez, dokununca yeniden denenir
@@ -47,7 +47,7 @@ const SES = (() => {
   document.addEventListener('visibilitychange', muzikAyar);
   for (const e of ['pointerup', 'keydown', 'touchend']) addEventListener(e, () => { if (m?.paused || m?.error) muzikAyar(); }, { capture: true, passive: true });
   for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, hazirla, { capture: true, passive: true }); // tarayıcı ilk dokunuştan önce ses çaldırmaz
-  let mk = null, sonTepki = '', konusan = null; const tamponlar = {};
+  let mk = null, sonTepki = '', konusan = null, giris = null, girisNo = 0; const tamponlar = {};
   const S = { liste: L, son: [], get acik() { return acik; }, ac(a) { acik = a; try { localStorage.setItem('renalion-ses', a ? '1' : '0'); } catch {} if (a) hazirla(); muzikAyar(); },
     menu(a, bitti) { const y = a ? 0 : bitti ? 2 : 1; if (basladi && kisik === y) return; basladi = true; kisik = y; muzikAyar(); }, MUZIK, get secili() { return secili; }, sec(k) { secili = k; try { localStorage.setItem('monopalion-muzik', k); } catch {} muzikAyar(); }, get muzik() { return m; },
     // Kırıcının sesi. z: 0 yüzey, 1 en dip; derinleştikçe motor boğulur, vuruşlar ağırlaşır. Her karede çağrılır, çağrılmayınca kendisi susar.
@@ -63,6 +63,12 @@ const SES = (() => {
       if (!acik || !c || typeof TEPKI === 'undefined') return; const l = Object.keys(TEPKI).filter(k => +k[0] === t && k !== sonTepki), k = l[Math.floor(Math.random() * l.length)] || sonTepki; if (!k || +k[0] !== t) return; sonTepki = k; S.son.push('tepki-' + k);
       const cal = b => { if (!acik) return; const s = c.createBufferSource(), g = c.createGain(); g.gain.value = 1.15; s.buffer = b; s.connect(g).connect(cikis); s.start(c.currentTime + gec); };
       if (tamponlar[k]) return cal(tamponlar[k]); c.decodeAudioData(Uint8Array.from(atob(TEPKI[k]), x => x.charCodeAt(0)).buffer, b => cal(tamponlar[k] = b), () => {});
+    },
+    // Giriş töreninde müzik kısılır, konuşma bitince eski haline döner.
+    kis(a) { ozel = a; muzikAyar(); },
+    girisSoz(k) {
+      giris?.stop(); giris = null; if (!k) { girisNo++; return S.kis(false); } if (!acik || !c || typeof GIRISSES === 'undefined') return; S.son.push('giris-' + k); const no = ++girisNo, bas = performance.now();
+      c.decodeAudioData(Uint8Array.from(atob(GIRISSES[k]), x => x.charCodeAt(0)).buffer, b => { if (!acik || no !== girisNo) return; const s = giris = c.createBufferSource(), g = c.createGain(); g.gain.value = 1.2; s.buffer = b; s.connect(g).connect(cikis); s.start(0, Math.min(b.duration, (performance.now() - bas) / 1000)); }, () => {});
     },
     // Son kader zarının sesi (zar-ses.js): g dönerken, c çift, t tek gelince.
     zarSoz(h) {
