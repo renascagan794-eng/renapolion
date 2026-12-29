@@ -433,9 +433,9 @@ const UC = (() => {
     const o = Math.min(devicePixelRatio || 1, 2), q = Math.min(1, 1280 / (c.clientWidth * o), 900 / (c.clientHeight * o)), w = Math.round(c.clientWidth * o * q), h = Math.round(c.clientHeight * o * q); if (!w || !h) return;
     if (BOY !== 900) { BOY = 900; cizer.setSize(1280, 900, false); } if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     const A = al(kisi + (KIYAFET[t_] ? '.' + t_ : '')), B = al('veren.0'), u = kupam ||= kupaYap(), s = Math.sin, dar = w / h < .8, ax = dar ? -.95 : -1.15, bx = dar ? .95 : 1.2, git = yum(0, 2.6, t), yur = t < 2.5, don = yum(2.4, 3, t), ver = yum(3, 3.7, t) * (1 - yum(4.1, 4.6, t)), al_ = yum(3.1, 3.7, t), kal = yum(4.2, 4.75, t), geri = yum(4.2, 4.8, t), sev = t > 4.8;
-    poz(A, 'tam', t, 0); poz(B, 'tam', t, 0); for (const k of [A, B]) if (k.kafa.parent !== k.g) k.g.add(k.kafa);
-    A.kok.position.x = ax; A.kok.rotation.y = .75 * yum(.8, 2, t) * (1 - kal) + s(t * 1.7) * .12 * kal; A.g.position.y = sev ? abs(s((t - 4.8) * 5)) * .34 : 0; A.kolR.rotation.set(-1.25 * al_ * (1 - kal), 0, .2 * (1 - kal) + 2.42 * kal); A.kolL.rotation.set(-1.25 * al_ * (1 - kal), 0, -.2 * (1 - kal) - (2.3 + s(t * 9) * .22) * kal); A.kafa.rotation.y = kal * .1;
-    B.kok.position.x = bx + (dar ? 3.4 : 5) * (1 - t / 2.6 > 0 ? 1 - min(1, t / 2.6) : 0); B.kok.rotation.y = -PI / 2 * (1 - don) - .85 * don * (1 - geri) - .22 * geri; const ad = yur ? s(t * 8.5) * .55 : 0; B.bacL.rotation.x = ad; B.bacR.rotation.x = -ad; B.g.position.y = yur ? abs(s(t * 8.5)) * .07 : 0; B.kafa.rotation.y = 0;
+    poz(A, 'ham', t, 0); poz(B, 'ham', t, 0); for (const k of [A, B]) if (k.kafa.parent !== k.g) k.g.add(k.kafa);
+    A.kok.position.x = ax; A.kok.rotation.y = .75 * yum(.8, 2, t) * (1 - kal) + s(t * 1.7) * .12 * kal; A.g.position.y = 0; A.kolR.rotation.set(-1.25 * al_ * (1 - kal), 0, .2 * (1 - kal) + 2.42 * kal); A.kolL.rotation.set(-1.25 * al_ * (1 - kal), 0, -.2 * (1 - kal) - (2.3 + s(t * 9) * .22) * kal); A.kafa.rotation.y = kal * .1;
+    B.kok.position.x = bx + (dar ? 3.4 : 5) * (1 - t / 2.6 > 0 ? 1 - min(1, t / 2.6) : 0); B.kok.rotation.y = -PI / 2 * (1 - don) - .85 * don * (1 - geri) - .22 * geri; const ad = yur ? s(t * 8.5) * .55 : 0; B.bacL.rotation.x = ad; B.bacR.rotation.x = -ad; B.g.position.y = yur ? abs(s(t * 8.5)) * .07 : 0; B.kafa.rotation.y = 0; if (yur) oynat(B, 'yuru', t * 1.1, { govde: 0, kol: 0, kafa: 0 }); if (sev) oynat(A, 'dans', t, { govde: 0, kol: 0, kafa: 0 });
     const alkis = sev ? s(t * 13) * .16 : 0, on = -1.12 - .3 * ver; B.kolL.rotation.set(on * (1 - geri) - 1.25 * geri, 0, .2 * (1 - geri) + (.6 + alkis) * geri); B.kolR.rotation.set(on * (1 - geri) - 1.25 * geri, 0, -.2 * (1 - geri) - (.6 + alkis) * geri);
     const gizle = []; for (const k of [A, B]) for (const e of k.kok.children.slice(0, 2)) if (e.visible) { e.visible = false; gizle.push(e); } A.kolR.children.concat(A.kolL.children).forEach(e => { if (e.userData.el && e.visible) { e.visible = false; gizle.push(e); } });
     A.kok.visible = B.kok.visible = u.visible = true; A.kok.updateMatrixWorld(true); B.kok.updateMatrixWorld(true); const el_ = a => a.localToWorld(V(0, -.9, .17)), b1 = el_(B.kolL).add(el_(B.kolR)).multiplyScalar(.5), a1 = el_(A.kolL).add(el_(A.kolR)).multiplyScalar(.5), a2 = el_(A.kolR), p = b1.lerp(a1, yum(3.5, 4.1, t)).lerp(a2, kal);
@@ -453,14 +453,15 @@ const UC = (() => {
   function selam(c, kisi, t, agiz) { // t: saniye. 0-1.1 yürür, .9-2.6 el sallar
     const o = Math.min(devicePixelRatio || 1, 2), q = Math.min(1, 1280 / (c.clientWidth * o), 900 / (c.clientHeight * o)), w = Math.round(c.clientWidth * o * q), h = Math.round(c.clientHeight * o * q); if (!w || !h) return;
     if (BOY !== 900) { BOY = 900; cizer.setSize(1280, 900, false); } if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    const k = al(kisi), s = Math.sin, yur = 1 - yum(.85, 1.15, t), gel = yum(0, 1.15, t), sal = yum(.9, 1.25, t) * (1 - yum(2.4, 2.9, t)), an = yum(2.7, 3.1, t); poz(k, 'tam', t, 0); if (k.kafa.parent !== k.g) k.g.add(k.kafa); k.kok.position.set(0, 0, 0); k.kok.rotation.y = 0;
+    const k = al(kisi), s = Math.sin, yur = 1 - yum(.85, 1.15, t), gel = yum(0, 1.15, t), sal = yum(.9, 1.25, t) * (1 - yum(2.4, 2.9, t)), an = yum(2.7, 3.1, t); poz(k, 'ham', t, 0); if (k.kafa.parent !== k.g) k.g.add(k.kafa); k.kok.position.set(0, 0, 0); k.kok.rotation.y = 0;
     const m = agizKur(k), a = min(1, agiz), G = .152 - .03 * a, H = .012 + .058 * a; m.g.visible = a > .04; m.oyuk.scale.set(G, H, .02); m.oyuk.position.set(0, -H * .5, 0); m.ust.scale.set(G * .8, H * .34, .012); m.ust.position.set(0, H * .1, .016); m.alt.scale.set(G * .55, H * .3, .012); m.alt.position.set(0, -H * 1.12, .014); m.cerceve.scale.set(G, H * 1.08, .16); m.cerceve.position.set(0, -H * .5, .012);
-    const ad = s(t * 10) * .5 * yur; k.bacL.rotation.x = ad; k.bacR.rotation.x = -ad; k.g.position.y = abs(s(t * 10)) * .05 * yur; k.kok.rotation.y = s(t * 1.3) * .07;
-    k.kolL.rotation.set(-ad - .75 * an * (.6 + .4 * s(t * 3.1)), 0, -.22 + .1 * an); k.kolR.rotation.set(ad - .7 * an * (.6 + .4 * s(t * 2.7 + 1.5)), 0, .22 + (2.2 + s(t * 11) * .24) * sal); k.kafa.rotation.set(.02 + a * .035 + s(t * 2.1) * .02, s(t * 1.6) * .06, s(t * 1.9) * .035);
+    if (!oynat(k, yur > .5 ? 'yuru' : 'konus', yur > .5 ? t * 1.25 : t, { ac: .16 })) { const ad = s(t * 10) * .5 * yur; k.bacL.rotation.x = ad; k.bacR.rotation.x = -ad; k.kolL.rotation.set(-ad, 0, -.22); k.kolR.rotation.set(ad, 0, .22); }
+    if (sal > 0) { const e = new T.Quaternion().setFromEuler(new T.Euler(0, 0, 1.75 + s(t * 11) * .1)); k.kolR.quaternion.slerp(e, sal); if (k.ek) buk(k, 'kolR', k.ek.uz.kolR.f * (1 - sal)); }
+    k.kok.rotation.y = s(t * 1.3) * .07; k.kafa.rotation.set(.02 + a * .035 + s(t * 2.1) * .02, s(t * 1.6) * .06, s(t * 1.9) * .035);
     const gizle = []; for (const e of k.kok.children.slice(0, 2)) if (e.visible) { e.visible = false; gizle.push(e); }
     const as = w / h, [, yk] = k.yakin, B = max(2.5, 1.9 / as), uz = 1 + 1.5 * (1 - gel), b = B * uz, y = yk - B * .2 - (1 - gel) * .75, z = b / 2 / Math.tan(13 * PI / 180);
     kamera.aspect = as; kamera.position.set(0, y + z * .02, z); kamera.lookAt(0, y, 0); kamera.updateProjectionMatrix(); k.kok.visible = true; cizer.setViewport(0, 0, w, h); cizer.setScissor(0, 0, w, h); cizer.clear(); cizer.render(sahne, kamera);
-    k.kok.visible = false; m.g.visible = false; gizle.forEach(e => e.visible = true); k.g.position.y = 0; k.bacL.rotation.x = k.bacR.rotation.x = 0; const x = c.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cizer.domElement, 0, BOY - h, w, h, 0, 0, w, h);
+    k.kok.visible = false; m.g.visible = false; gizle.forEach(e => e.visible = true); duzelt(k); const x = c.getContext('2d'); x.clearRect(0, 0, w, h); x.drawImage(cizer.domElement, 0, BOY - h, w, h, 0, 0, w, h);
   }
   // Tokat düellosu yandan görünür. o: { a, b: karakter, tur, vuran: 0 | 1 | null, v: vuruşun kaçıncı saniyesi (-1: vuruş yok), yedi: [a, b] kaç tokat yedi, bitti: null | 0 | 1 kazanan, s: bitişin saniyesi }
   // Vuruş .95. saniyede iner. Geriye vurulan yanağın ekrandaki yeri döner.
@@ -474,7 +475,7 @@ const UC = (() => {
     const or = Math.min(devicePixelRatio || 1, 2), q = Math.min(1, 1280 / (c.clientWidth * or), 900 / (c.clientHeight * or)), w = Math.round(c.clientWidth * or * q), h = Math.round(c.clientHeight * or * q); if (!w || !h) return null;
     if (BOY !== 900) { BOY = 900; cizer.setSize(1280, 900, false); } if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     const g = KIYAFET[o.tur] ? '.' + o.tur : '', K = [al(o.a + g), al(o.b + g)], C = [al('koc.0'), al('koc.1')], s = Math.sin, gizle = [], v = o.v; if (!kursu) { kursu = new T.Group(); ekle(kursu, sil(.27, .3, 1.02, 36), M('#22242c', .5), 0, .5); ekle(kursu, sil(.31, .31, .06, 36), metal('#c23a3a'), 0, 1.03); ekle(kursu, torna([[0, 0], [.16, .01], [.24, .1], [.22, .1], [.14, .04]]), cift(M('#d9dce2', .4))), 0; kursu.children[2].position.y = 1.06; ekle(kursu, top(.19), PUDRA, 0, 1.13, 0, [0, 0, 0], [1, .34, 1]); sahne.add(kursu); }
-    let yanak = null; for (const k of [...K, ...C]) { poz(k, 'tam', t, 0); k.g.rotation.set(0, 0, 0); k.g.position.set(0, 0, 0); if (k.kafa.parent !== k.g) k.g.add(k.kafa); k.kok.visible = true; for (const e of k.kok.children.slice(0, 2)) if (e.visible) { e.visible = false; gizle.push(e); } k.kolL.children.concat(k.kolR.children).forEach(e => { if (e.userData.el && e.visible) { e.visible = false; gizle.push(e); } }); }
+    let yanak = null; for (const k of [...K, ...C]) { poz(k, 'ham', t, 0); k.g.rotation.set(0, 0, 0); k.g.position.set(0, 0, 0); if (k.kafa.parent !== k.g) k.g.add(k.kafa); k.kok.visible = true; for (const e of k.kok.children.slice(0, 2)) if (e.visible) { e.visible = false; gizle.push(e); } k.kolL.children.concat(k.kolR.children).forEach(e => { if (e.userData.el && e.visible) { e.visible = false; gizle.push(e); } }); }
     K.forEach((k, i) => {
       const y = i ? -1 : 1, yk = i ? 1 : -1, on = i ? k.kolR : k.kolL, arka = i ? k.kolL : k.kolR, P = pudrala(k), vur = v >= 0 && o.vuran === i, ye = v >= 0 && o.vuran === 1 - i, bitti = o.bitti != null; // yk: kameraya yakın yan
       P.l.forEach(e => e.visible = true); P.iz.forEach((e, j) => { const n = o.yedi[i] - (ye && v < TOKAT_AN ? 1 : 0); e.visible = n > 0 && (j ? 1 : -1) === yk; e.m.opacity = min(.85, .5 + n * .08); e.q.opacity = min(.75, .16 + n * .13); });
@@ -551,10 +552,47 @@ const UC = (() => {
   function giydir(i, tur) { const a = al('sokak.' + i); return KIYAFET[tur][i](ek => { const b = beden({ ...a.o, icM: null, kisaKol: null, bilek: null, sort: null, corap: null, etekli: 0, ...ek }); b.g.remove(b.kafa); b.kafa = a.kafa; b.goz = a.goz; b.sapka = grup(b.g, a.kafa.position.x, a.kafa.position.y, a.kafa.position.z); b.canli.push(() => b.sapka.rotation.copy(b.kafa.rotation)); return b; }); }
   function al(ad) { if (hazir[ad]) return hazir[ad]; const [t, i, tur] = ad.split('.'), k = tur ? giydir(+i, tur) : KISILER[t][i](); k.faz = i * 1.37; k.kok.visible = false; sahne.add(k.kok); return hazir[ad] = k; }
 
+  // ---------- İskelet: diz, dirsek ve hazır hareketler (hareket.js) ----------
+  let HV = null; const KP = { kol: [-.38, 0], bac: [-.5, .03] }, q1 = new T.Quaternion(), q2 = new T.Quaternion(), v1 = new T.Vector3(), XE = V(1, 0, 0), ZE = V(0, 0, 1);
+  const hareketVar = () => typeof HAREKET !== 'undefined';
+  function hareketAl(ad, t, dongu) { // t anındaki kare, iki kare arasında yumuşak geçiş
+    if (!HV) { const b = Uint8Array.from(atob(HAREKET.veri), x => x.charCodeAt(0)); HV = new Int16Array(b.buffer); }
+    const [sure, n, d, b] = HAREKET.liste[ad], S = HAREKET.sutun, x = d ? ((t / sure) % 1 + 1) % 1 * n : min(1, max(0, t / sure)) * (n - 1), i = Math.floor(x), u = x - i, a = b + (i % n) * S, c = b + (d ? (i + 1) % n : min(n - 1, i + 1)) * S, o = new Float32Array(S);
+    const kar = (k, m) => { let isa = 1; if (m === 4) { let z = 0; for (let j = 0; j < 4; j++) z += HV[a + k + j] * HV[c + k + j]; if (z < 0) isa = -1; } for (let j = 0; j < m; j++) o[k + j] = (HV[a + k + j] * (1 - u) + isa * HV[c + k + j] * u) / 10000; };
+    kar(0, 4); kar(4, 4); kar(8, 4); kar(12, 1); kar(13, 4); kar(17, 1); kar(18, 4); kar(22, 2); kar(24, 4); kar(28, 2); kar(30, 3); return o;
+  }
+  function eklemKur(k) { // uzuvların tek parça borularını diz ve dirsekten bükülebilir yapar
+    if (k.ek) return; k.ek = { uz: {}, ust: [] }; for (const e of k.g.children) if (e !== k.bacL && e !== k.bacR && e !== k.kafa && !(e.isMesh && abs(e.position.y - 1.15) < .02)) k.ek.ust.push({ e, p: e.position.clone(), q: e.quaternion.clone() });
+    for (const ad of ['kolL', 'kolR', 'bacL', 'bacR']) uzuvKur(k, ad);
+  }
+  function uzuvKur(k, ad) {
+    const a = k[ad], [py, pz] = KP[ad.slice(0, 3)], boru_ = [], kati = []; for (const e of a.children) {
+      if (e.isMesh && e.position.lengthSq() < 1e-6 && abs(e.rotation.x) + abs(e.rotation.y) + abs(e.rotation.z) < 1e-5) { e.geometry.computeBoundingBox(); if (e.geometry.boundingBox.min.y < py + .12) boru_.push({ g: e.geometry, p: e.geometry.attributes.position.array.slice(), n: e.geometry.attributes.normal.array.slice() }); }
+      else if (e.position.y < py) kati.push({ e, p: e.position.clone(), q: e.quaternion.clone(), ayak: abs(e.position.y + 1.136) < .01 }); }
+    k.ek.uz[ad] = { a, py, pz, boru_, kati, n: a.children.length, f: 0 };
+  }
+  function buk(k, ad, f, ayak = null) {
+    let u = k.ek.uz[ad]; if (u.n !== u.a.children.length) { if (u.f) { const e = u.a.children.slice(u.n); e.forEach(x => u.a.remove(x)); buk(k, ad, 0); e.forEach(x => u.a.add(x)); } uzuvKur(k, ad); u = k.ek.uz[ad]; }
+    if (abs(u.f - f) > .004 || !f && u.f) { u.f = f; const { py, pz } = u; for (const b of u.boru_) { const P = b.g.attributes.position, N = b.g.attributes.normal, p = P.array, n = N.array; for (let i = 0; i < p.length; i += 3) { const y = b.p[i + 1], w = yum(py + .13, py - .13, y), c = cos(f * w), s = sin(f * w), Y = y - py, Z = b.p[i + 2] - pz; p[i + 1] = py + Y * c - Z * s; p[i + 2] = pz + Y * s + Z * c; const ny = b.n[i + 1], nz = b.n[i + 2]; n[i + 1] = ny * c - nz * s; n[i + 2] = ny * s + nz * c; } P.needsUpdate = N.needsUpdate = true; } }
+    q1.setFromAxisAngle(XE, f); for (const { e, p, q, ayak: ay } of u.kati) { e.position.set(p.x, p.y - u.py, p.z - u.pz).applyQuaternion(q1); e.position.y += u.py; e.position.z += u.pz; if (e.userData.el) continue; if (ay && ayak !== null) e.quaternion.copy(u.a.quaternion).multiply(q1).invert().multiply(q2.setFromAxisAngle(XE, ayak)).multiply(q); else e.quaternion.copy(q1).multiply(q); }
+  }
+  const kafaYeri = k => k.kafa.userData.yer ||= k.kafa.position.clone(); // kıyafet değişince kafa ortak kullanılır, yeri hep buradan alınır
+  function duzelt(k) { const y = kafaYeri(k); k.kafa.position.copy(y); if (!k.isk) return; k.isk = false; for (const { e, p, q } of k.ek.ust) { e.position.copy(p); e.quaternion.copy(q); } for (const ad in k.ek.uz) buk(k, ad, 0); k.bacL.rotation.set(0, 0, 0); k.bacR.rotation.set(0, 0, 0); k.g.position.set(0, 0, 0); }
+  // ne: hangi parçalar oynasın. ac: kolların gövdeden açıklığı
+  function oynat(k, ad, t, { govde: gv = 1, kol = 1, bac = 1, ac = .1, kafa = 1 } = {}) {
+    if (!hareketVar()) return false; eklemKur(k); k.isk = true; const h = hareketAl(ad, t), Q = i => new T.Quaternion(h[i], h[i + 1], h[i + 2], h[i + 3]).normalize(), bir = new T.Quaternion();
+    const G = bir.clone().slerp(Q(0), .9 * gv); if (gv) for (const { e, p, q } of k.ek.ust) { e.position.set(p.x, p.y - 1.056, p.z).applyQuaternion(G); e.position.y += 1.056; if (e !== k.kolL && e !== k.kolR) e.quaternion.copy(G).multiply(q); }
+    if (gv) { const y = kafaYeri(k); k.kafa.position.set(y.x, y.y - 1.056, y.z).applyQuaternion(G); k.kafa.position.y += 1.056; }
+    if (kafa) k.kafa.quaternion.copy(bir).slerp(Q(4), .75 * kafa); const A = ac + (k.acik || 0) + (k.o.omuz > 1.04 ? .05 : 0);
+    if (kol) [['kolL', 8, -1], ['kolR', 13, 1]].forEach(([n, i, s]) => { k[n].quaternion.setFromAxisAngle(ZE, s * A).multiply(Q(i)); buk(k, n, h[i + 4]); });
+    if (k.o.etekli) bac *= .4; // etek bacağın içinden geçmesin
+    if (bac) { [['bacL', 18], ['bacR', 24]].forEach(([n, i]) => { k[n].quaternion.copy(bir).slerp(Q(i), bac); buk(k, n, h[i + 4] * bac, h[i + 5] * bac); }); k.g.position.set(h[30] * bac, h[31] * bac, h[32] * bac); } return true;
+  }
+
   // ---------- Duruş ve çizim ----------
   const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function poz(k, mod, t, yon) {
-    const u = t + k.faz, s = Math.sin, yuru = mod === 'yuru', zafer = mod === 'zafer', sec = mod === 'sec';
+    duzelt(k); const u = t + k.faz, s = Math.sin, yuru = mod === 'yuru', zafer = mod === 'zafer', sec = mod === 'sec';
     k.g.position.y = yuru ? Math.abs(s(t * 12.5)) * .32 : zafer ? Math.abs(s(t * 6)) * .5 : 0;
     k.kok.rotation.y = yuru ? yon : zafer ? t * 4 : sec ? t * 1.3 : s(u * .8) * .42;
     k.gv.scale.y = 1 + s(u * 2.2) * .012; k.kafa.rotation.set(yuru ? .05 : s(u * .9) * .05, yuru ? 0 : s(u * .6) * .16, s(u * 1.1) * .035);
@@ -563,6 +601,7 @@ const UC = (() => {
     if (mod === 'kaz' || mod === 'bekle') { // kırıcıyla kazma: iki elle bastırır, bütün vücut titrer, derinde daha çok zorlanır
       const kaz = mod === 'kaz', q = k.zor || 0, tit = kaz ? .012 + .014 * q : 0, bas = kaz ? .5 + .5 * s(t * (5.5 - 2 * q)) : 0, e = kaz ? .1 + (.1 + .1 * q) * bas : .03, sars = () => (Math.random() - .5) * 2 * tit; k.g.rotation.set(e, 0, sars() * .7); k.g.position.set(sars(), 1.136 * (1 - cos(e)) - (kaz ? .03 * bas : 0) + sars(), -1.136 * sin(e)); k.bacL.rotation.set(-e - (kaz ? .16 : .04), 0, kaz ? -.1 : 0); k.bacR.rotation.set(-e + (kaz ? .14 : .02), 0, kaz ? .1 : 0);
       k.kok.rotation.y = .62 + s(u * .7) * (kaz ? .05 : .1); const o = -.8 + (kaz ? .14 * bas + sars() * 2 : s(u * 2.2) * .015); k.kolL.rotation.set(o, 0, .17); k.kolR.rotation.set(o, 0, -.17); if (kaz) k.kafa.rotation.set(-.2 + .1 * bas + sars(), s(t * 1.7) * .1, sars() * 2 + s(t * 2.3) * .05 * (1 + q)); }
+    if (!sakin && hareketVar() && (yuru || zafer || sec || mod === 'tam' || mod === 'bust')) { k.g.position.set(0, 0, 0); k.bacL.rotation.set(0, 0, 0); k.bacR.rotation.set(0, 0, 0); oynat(k, yuru ? 'kos' : zafer || sec ? 'dans' : 'dur', yuru ? t * 1.25 : zafer || sec ? t * .92 : u, { govde: yuru ? .5 : 1 }); if (zafer || sec) k.kok.rotation.y = s(t * .9) * .55; if (zafer) k.g.position.y += abs(s(t * 6.8)) * .1; }
     const kirp = u % 3.7 < .13 ? .1 : 1; k.goz.forEach(e => { e.scale.y = kirp; }); k.canli.forEach(f => f(t, mod));
   }
   const ad_ = c => { const g = c.dataset.giysi || tur; return c.dataset.k + (KIYAFET[g] ? '.' + g : ''); };
@@ -582,5 +621,5 @@ const UC = (() => {
   requestAnimationFrame(dongu);
   // Tür değişince herkes o türün kıyafetini giyer
   let tur = null;
-  return { ciz, al, toren, selam, tokat, seyirciResim, arabaResim, SEYIRCI: taraftar.length, ARABA: ARABA.length, TOKAT_AN, KISILER, get tur() { return tur; }, set tur(t) { tur = t; document.querySelectorAll('canvas.uc').forEach(c => delete c.dataset.cizildi); } };
+  return { ciz, al, toren, selam, tokat, oynat, poz, seyirciResim, arabaResim, SEYIRCI: taraftar.length, ARABA: ARABA.length, TOKAT_AN, KISILER, get tur() { return tur; }, set tur(t) { tur = t; document.querySelectorAll('canvas.uc').forEach(c => delete c.dataset.cizildi); } };
 })();

@@ -8,4 +8,7 @@ const EMEGI_GECENLER = [
     { ad: 'Ali Mehmet Öztürk', is: 'Beatmaker' },
     { ad: 'Ozan Kantarlı', is: 'Beatmaker' },
   ] },
+  { baslik: 'Grafik', kisiler: [
+    { ad: 'Quaternius', is: 'Doğa modelleri ve hareketler (CC0)', link: 'https://quaternius.com' },
+  ] },
 ];

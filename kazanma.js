@@ -4,7 +4,7 @@ const KAZAN = (() => {
   const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches, SURE = 11.5, KUPA = 4.6; // KUPA: kupanın havaya kalktığı saniye
   document.head.insertAdjacentHTML('beforeend', `<style>
 #kazan{position:fixed;inset:0;z-index:60;overflow:hidden;background:radial-gradient(120% 70% at 50% 100%,#2b1420,#0a0c18 62%,#05060b);color:#fff;transition:opacity .45s;box-shadow:0 0 0 60px #05060b}#kazan[hidden]{display:none}#kazan.git{opacity:0;pointer-events:none}
-#kazan canvas{position:absolute;inset:0;width:100%;height:100%}
+#kazan .kfon{position:absolute;inset:0}#kazan canvas:not(.dogafon){position:absolute;inset:0;width:100%;height:100%}
 #kazan .zemin{position:absolute;left:50%;bottom:-9vh;width:min(150vw,1500px);height:27vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#5a4320,#2a1c12 55%,transparent)}
 #kazan .kyazi{position:absolute;left:0;right:0;top:max(18px,4vh);padding:0 16px;text-align:center;pointer-events:none}
 #kazan .kyazi span{display:block;font-weight:800;font-size:clamp(15px,2.2vw,22px);color:#ffd873}
@@ -40,8 +40,8 @@ const KAZAN = (() => {
   // o: { ad, kisi: 'sokak.0', tur, bitince }
   function ac(a) {
     o = a; acik = true; kupada = false; W = H = 0; F = []; P = []; K = []; sira = .3; if (!el.isConnected) document.body.append(el); el.hidden = false; el.classList.remove('git');
-    el.innerHTML = '<canvas></canvas><div class="zemin"></div><canvas class="sahne" aria-hidden="true"></canvas><canvas></canvas><div class="kyazi"><span>Renapolion şampiyonu</span><b></b></div><button type="button" class="quiet">Sonuçları göster</button>';
-    el.querySelector('b').textContent = a.ad; const C = el.querySelectorAll('canvas'); x = C[0].getContext('2d'); y = C[2].getContext('2d'); const b = el.querySelector('button'); b.onclick = bitir; b.focus({ preventScroll: true }); document.addEventListener('keydown', tus, true);
+    el.innerHTML = '<div class="kfon" aria-hidden="true"></div><canvas></canvas><div class="zemin"></div><canvas class="sahne" aria-hidden="true"></canvas><canvas></canvas><div class="kyazi"><span>Renapolion şampiyonu</span><b></b></div><button type="button" class="quiet">Sonuçları göster</button>'; if (typeof DOGA !== 'undefined') DOGA.fon(el.firstChild, 0, 'filter:brightness(.8);');
+    el.querySelector('b').textContent = a.ad; const C = el.querySelectorAll('canvas:not(.dogafon)'); x = C[0].getContext('2d'); y = C[2].getContext('2d'); const b = el.querySelector('button'); b.onclick = bitir; b.focus({ preventScroll: true }); document.addEventListener('keydown', tus, true);
     if (!sakin) el.querySelector('.kyazi').animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1.06)', offset: .7 }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 250, fill: 'backwards' });
     t0 = once = performance.now(); cer = requestAnimationFrame(ciz);
   }

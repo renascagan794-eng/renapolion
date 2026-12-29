@@ -125,7 +125,7 @@ h1{color:#f3f3f5;text-shadow:3px 3px 0 var(--sun),6px 6px 0 #000}
 .sallan{animation:sallan 3s ease-in-out infinite alternate}#sahne .sallan,.fon .sallan{transform-origin:50% 0}@keyframes sallan{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
 .foto{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.08)}
 #sahne .foto{animation:yaklas 40s ease-in-out infinite alternate}@keyframes yaklas{to{transform:scale(1.07)}}
-#sahne svg{position:absolute;inset:0}#sahne .kat{position:absolute;inset:0;overflow:hidden}#sahne{overflow:hidden}
+.dogacan{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}#sahne svg{position:absolute;inset:0}#sahne .kat{position:absolute;inset:0;overflow:hidden}#sahne{overflow:hidden}
 .yaprak{animation:yaprak 12s linear infinite}@keyframes yaprak{0%{opacity:0;transform:translate(0,-40px) rotate(0)}15%{opacity:.9}100%{opacity:0;transform:translate(-190px,480px) rotate(520deg)}}
 .uc{display:block;width:100%}.uc.bust{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 30%,var(--m2),var(--m1));outline:2px solid var(--cer)}
 .pl .uc{grid-row:span 2}.hayvan .uc{aspect-ratio:.86;max-width:190px}
@@ -207,9 +207,43 @@ h2,h3,.num{text-transform:uppercase}
 #dform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}#dform label{grid-column:1/3}
 .dtablo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;font-weight:800}.dtablo span{border-left:10px solid var(--c);padding-left:10px}.dtablo b{text-align:right;font-variant-numeric:tabular-nums}
 .dson{border-left:10px solid var(--c);background:#08090b;padding:14px 16px;display:grid;gap:4px;overflow-wrap:anywhere}.dson .num{font-size:26px}
-.dbuyuk{font-size:clamp(40px,6vw,60px)}.dliste{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.35}.dliste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;border-top:1px solid var(--cer);padding-top:8px}.dliste span b{display:block;font-size:16px;overflow-wrap:anywhere}.dliste em{font-style:normal;font-weight:800;background:var(--c);padding:2px 8px;font-variant-numeric:tabular-nums}
+.dsira{list-style:none;margin:8px 0 0;padding:0;max-height:260px;overflow:auto}.dsira li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:6px;padding:7px 10px;border-top:1px solid var(--cer);font-weight:700}.dsira i{font-style:normal;color:var(--soft)}.dsira span{overflow-wrap:anywhere}.dsira .ben{background:var(--sun)}.dsira .ben i{color:#fff}#dsirala h3{margin:4px 0 0}#dsirala:empty{display:none}#dadform{display:grid;gap:6px}.dbuyuk{font-size:clamp(40px,6vw,60px)}.dliste{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.35}.dliste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;border-top:1px solid var(--cer);padding-top:8px}.dliste span b{display:block;font-size:16px;overflow-wrap:anywhere}.dliste em{font-style:normal;font-weight:800;background:var(--c);padding:2px 8px;font-variant-numeric:tabular-nums}
 .dkutu{background:#08090b;padding:12px;display:grid;gap:2px}.dkutu .num{font-size:21px}.dkutu span{font-size:14px;color:var(--soft)}
 @media(max-width:759px){#dpanel{right:0;left:0;top:auto;bottom:0;translate:none;width:auto;max-height:62%;border-width:2px 0 0;padding:14px 16px 18px;gap:10px}#dsoru{font-size:18px}#dkisi>*{width:160px;height:200px;left:-80px;top:-181px}#dust{padding:10px 12px;gap:10px}#dust>div:first-child{padding-left:4px}#dnokta i{width:12px}}
+/* ---------- Doğa görünümü: ahşap tahta, taş kareler, mevsim renkli kutular ---------- */
+:root{--rb:14px;--rk:9%;--tas:#efe3c8;--tasy:#3a2a18;--ag1:#a8713d;--ag2:#6a3f1d;--ag3:#3f2410;--guvenli:var(--tas);--paper:#1b1d1cf5;--deep:#151716;--cer:#ffffff2b;--hat:#f3e6cb;--tuzak:#5a1522;--duello:#c02a3f;--sun:#b3243a;--vurgu:#e0405a;--blue:#c43048;--sunk:#5c0f1c;--kader:#b9c3cf;--m1:#141a12;--m2:#263320}
+[data-tur="0"]{--sun:#6d35a8;--sunk:#35165c;--vurgu:#b07af0;--tuzak:#2e1a5c;--duello:#8a3fc4;--blue:#7d43b8;--tas:#ddd3f5;--tasy:#2c1d52;--ag1:#6a4c9c;--ag2:#40286e;--ag3:#241245;--m1:#120c26;--m2:#2c1c54;--paper:#17132af5;--deep:#120f22}
+[data-tur="1"]{--sun:#3b7a24;--sunk:#1b420e;--vurgu:#7cc142;--tuzak:#274a16;--duello:#4c8a22;--blue:#4c8a2a;--tas:#eeeccb;--tasy:#283a16;--m1:#0f1c0d;--m2:#244218;--paper:#121c14f5;--deep:#0f1811}
+[data-tur="2"]{--sun:#a3561b;--sunk:#562a08;--vurgu:#f09a48;--tuzak:#4a2413;--duello:#b0601a;--blue:#b0601f;--tas:#ecd6b4;--tasy:#42280f;--ag1:#7a4c2c;--ag2:#4a2a18;--ag3:#28150b;--m1:#1a100c;--m2:#40261a;--paper:#1e1714f5;--deep:#1a1310}
+[data-tur="3"]{--sun:#1b7d42;--sunk:#0a4422;--vurgu:#3fc470;--tuzak:#124a28;--duello:#1f8a4a;--blue:#22854a;--tas:#eef3dc;--tasy:#1c3a22;--m1:#0c1d13;--m2:#1a4a2c;--paper:#111c17f5;--deep:#0e1813}
+[data-tur="4"]{--sun:#1f6699;--sunk:#0d3654;--vurgu:#58b0ea;--tuzak:#17405f;--duello:#2873a6;--blue:#2a74a8;--tas:#eef5fa;--tasy:#1c3344;--ag1:#8a7f78;--ag2:#574e4a;--ag3:#322c2a;--m1:#0c1822;--m2:#1c3d57;--paper:#121a21f5;--deep:#0f161c}
+[data-tur="5"]{--sun:#b8471a;--sunk:#642008;--vurgu:#ff8a3c;--tuzak:#662a10;--duello:#c0501c;--blue:#c2541f;--tas:#f8e2b4;--tasy:#4c2a0c;--m1:#1f0f08;--m2:#4c2610;--paper:#1f1611f5;--deep:#1a120d}
+[data-tur="7"]{--sun:#b02c46;--sunk:#5e1022;--vurgu:#ff7a86;--tuzak:#5a1a3a;--duello:#c23a56;--blue:#c23a56;--tas:#f6dcd2;--tasy:#4a1c2a;--ag1:#8a4a3c;--ag2:#552822;--ag3:#301412;--m1:#1c0d18;--m2:#4a1c38;--paper:#201420f5;--deep:#1a101a}
+body{--zemin:#1c2a1a}
+#board{padding:2.6%;border:0;border-radius:3.4%;background:repeating-linear-gradient(91deg,#0000 0 9px,#00000012 9px 11px,#ffffff0d 11px 17px,#0000 17px 26px),linear-gradient(135deg,var(--ag1),var(--ag2) 70%);box-shadow:inset 0 2px 0 #ffffff59,inset 0 -5px 0 #00000059,0 14px 0 var(--ag3),0 34px 46px #0009}
+#grid{gap:.7%}
+.sq{border-radius:10%;box-shadow:inset 0 2px 0 #ffffff66,inset 0 -4px 0 #00000038,0 2px 3px #0007;background-image:linear-gradient(165deg,#ffffff40,#fff0 42%,#00000022)}
+.sq.start{background-color:#fff}
+#mid{border-radius:2.4%;overflow:hidden;box-shadow:inset 0 5px 18px #000c,0 0 0 2px #0005;background:radial-gradient(circle at 50% 45%,var(--m2),var(--m1))}#orta{border-radius:inherit}
+#deste{border-radius:7%/5%}
+.tok{filter:drop-shadow(0 5px 3px #0009)}
+.mini{gap:.6%;padding:2.4%;border-radius:4%;background:linear-gradient(135deg,var(--ag1),var(--ag2));box-shadow:inset 0 2px 0 #ffffff59,0 22px 0 var(--ag3),0 52px 44px #000a}
+.mini i{border-radius:12%;box-shadow:inset 0 2px 0 #ffffff66,inset 0 -3px 0 #0000003a}.mini div{border-radius:3%;box-shadow:inset 0 4px 14px #000b;background:radial-gradient(circle at 50% 45%,var(--m2),var(--m1))}
+.maket .yuzler .uc{filter:drop-shadow(0 6px 4px #000a)}
+button,.quiet{border-radius:12px}.go{background-image:linear-gradient(#ffffff2e,#fff0 55%);box-shadow:inset 0 1px 0 #ffffff59,0 5px 0 var(--sunk),0 10px 18px #0005}
+:is(#say,.kutu,#rules,.pl,.turkutu){border:1.5px solid var(--cer);border-radius:var(--rb);box-shadow:inset 0 1px 0 #ffffff26,0 14px 30px #0006}
+#say{background:var(--paper)}.pl{background:var(--paper)}.pl.now{background:color-mix(in srgb,var(--sun) 34%,var(--deep))}
+.sekme{border-radius:16px;border:1.5px solid var(--cer);background:var(--paper);box-shadow:0 10px 24px #0005}.sekme [aria-pressed=true]{background:var(--sun)}
+.ok{border-radius:18px;border:1.5px solid #ffffff40;background:var(--paper);box-shadow:inset 0 1px 0 #ffffff33,0 5px 0 #0007,0 14px 24px #0005}
+#ses{border-radius:14px;border:1.5px solid var(--cer);background:var(--paper)}
+.sor{border-radius:16px;border:1.5px solid var(--cer);background:var(--paper)}
+dialog{border-radius:20px;box-shadow:0 0 0 1.5px #ffffff33,0 30px 80px #000c;background:var(--paper)}dialog::backdrop{background:#0a120a8c}.head{background-image:linear-gradient(#ffffff2e,#fff0 60%)}
+#son{border:0;background:linear-gradient(var(--sunk),var(--deep) 46%)}
+input[type=text]{border-radius:12px;border-width:2px;background:#0a0c0be6}.muzik button,.secili button,.sec button,.hayvan button,.puanlar div,.kademe div,#why,.oduller div,.dkutu,#emekler li,.cevaplar span{border-radius:12px}.nokta i,#clock i,.bar,#dsure i{border-radius:9px}.dal{border-radius:8px}
+#dpanel{border-radius:20px;border:1.5px solid var(--cer);background:var(--paper)}#dkapat{border-radius:14px}
+header h1{text-shadow:0 3px 0 var(--sun),0 6px 0 var(--sunk),0 10px 18px #0008}
+.kapisor{border-radius:16px;border:1.5px solid #ffffff3d;background:#141a14eb}#kapiform{background:#141a14}.kapisor small{color:#d3d9d0}#kapiform input{border-radius:12px}
+@media(max-width:759px){#dpanel{border-radius:20px 20px 0 0}}
 </style>
 </head>
 <body>
@@ -269,22 +303,25 @@ h2,h3,.num{text-transform:uppercase}
 
 <dialog id="son" aria-labelledby="sonad"><div class="in" id="sonic"></div></dialog>
 
-<script src="emegi-gecenler.js?v=14"></script>
+<script src="emegi-gecenler.js?v=15"></script>
 <script src="kartlar.js?v=14"></script>
 <script src="kartlar2.js?v=23"></script>
 <script src="ingilizce.js?v=4"></script>
 <script src="teyit.js?v=8"></script>
 <script src="motor.js?v=31"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="karakterler3d.js?v=37"></script>
+<script src="hareket.js?v=1"></script>
+<script src="karakterler3d.js?v=38"></script>
+<script src="doga3d.js?v=1"></script>
 <script src="ses.js?v=18"></script>
 <script src="sahneler.js?v=16"></script>
 <script src="temalar.js?v=20"></script>
-<script src="dive.js?v=5"></script>
+<script src="siralama.js?v=2"></script>
+<script src="dive.js?v=6"></script>
 <script src="patlama.js?v=3"></script>
-<script src="tokat.js?v=4"></script>
-<script src="kazanma.js?v=2"></script>
-<script src="selam.js?v=1"></script>
+<script src="tokat.js?v=5"></script>
+<script src="kazanma.js?v=3"></script>
+<script src="selam.js?v=2"></script>
 <script src="aktarma.js?v=1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
@@ -293,12 +330,12 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KARELER = {
-  guvenli: { n: 'Güvenli Bölge', c: 'var(--guvenli)', d: 'Hiçbir şey olmaz.', i: '' },
+  guvenli: { n: 'Güvenli Bölge', c: 'var(--guvenli)', y: 'var(--tasy)', d: 'Hiçbir şey olmaz.', i: '' },
   tuzak: { n: 'Tuzak', c: 'var(--tuzak)', d: '2 adım geri git.', i: '<path d="M3 7l3 8 3-8 3 8 3-8 3 8 3-8M3 20h18"/>' },
   duello: { n: 'Düello', c: 'var(--duello)', d: 'Bir rakip seç. 30 saniyede daha çok ve daha nadir cevap yazan 3 ileri, diğeri 3 geri gider.', i: '<path d="M5 4l13 14M19 4L6 18M3 15l6 6M21 15l-6 6"/>' },
   delik: { n: 'Kara Delik', c: 'var(--delik)', d: 'Bir tur beklersin.', i: '<path d="M12 12a2 2 0 0 1 3 2 5 5 0 0 1-8-1 7 7 0 0 1 12-4 9 9 0 0 1-3 12"/>' },
-  tokat: { n: 'Ben de Katilime Aşıktım', c: '#5c0f1e', y: '#ffd23f', d: 'Bir rakip seç, tokat düellosuna çıkın. 12’şer canınız var: soruyu ilk bilen tokadı atar, nadir cevap daha çok can götürür. Canı biten kaybeder. Kazanan 3 ileri, kaybeden 3 geri gider.', i: '<path d="M7 12V6a1.500 1.500 0 0 1 3 0v5V4a1.500 1.500 0 0 1 3 0v7V5a1.500 1.500 0 0 1 3 0v7V8a1.500 1.500 0 0 1 3 0v7a6 6 0 0 1-6 6h-1c-3 0-4-1.500-5.500-4L4 14a1.500 1.500 0 0 1 2.500-1.500z"/>' },
-  patlama: { n: 'Patlama', c: '#2a1206', y: '#ffb35c', d: 'Bir bina patlar, parçalarından soru ve harfleri eksik bir cevap oluşur. 35 saniyede tamamlarsan 3 ileri, tamamlayamazsan 2 geri gidersin.', i: '<path d="M12 2l2 6 6-3-3 6 5 2-6 2 2 6-5-4-4 5-1-6-6 1 4-5-4-4 6 1z"/>' },
+  tokat: { n: 'Ben de Katilime Aşıktım', c: '#7a1230', y: '#ffd95a', d: 'Bir rakip seç, tokat düellosuna çıkın. 12’şer canınız var: soruyu ilk bilen tokadı atar, nadir cevap daha çok can götürür. Canı biten kaybeder. Kazanan 3 ileri, kaybeden 3 geri gider.', i: '<path d="M7 12V6a1.500 1.500 0 0 1 3 0v5V4a1.500 1.500 0 0 1 3 0v7V5a1.500 1.500 0 0 1 3 0v7V8a1.500 1.500 0 0 1 3 0v7a6 6 0 0 1-6 6h-1c-3 0-4-1.500-5.500-4L4 14a1.500 1.500 0 0 1 2.500-1.500z"/>' },
+  patlama: { n: 'Patlama', c: '#d9651a', y: '#241004', d: 'Bir bina patlar, parçalarından soru ve harfleri eksik bir cevap oluşur. 35 saniyede tamamlarsan 3 ileri, tamamlayamazsan 2 geri gidersin.', i: '<path d="M12 2l2 6 6-3-3 6 5 2-6 2 2 6-5-4-4 5-1-6-6 1 4-5-4-4 6 1z"/>' },
   kader: { n: 'Kader Zarı', c: 'var(--kader)', y: 'var(--koyu)', d: 'Zar atılır. Çift gelirse 3 ileri, tek gelirse 3 geri gidersin. 21. karede çift gelirse oyunu kazanırsın.', i: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>' },
 };
 const ikon = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KARELER[k].i}</svg>`;
@@ -314,11 +351,13 @@ const soruSayisi = t => KARTLAR.flat().filter(k => t === GENEL ? genelMi(k) : k.
 function temaKoy(t) { tema = t; }
 function turKoy(t, yon = 0) {
   if (t === tur) return; tur = t; if (UC) UC.tur = t; document.documentElement.dataset.tur = t; $('orta').innerHTML = SAHNELER.ORTA[t]; if ($('miniorta')) $('miniorta').innerHTML = SAHNELER.ORTA[t];
-  const z = $('sahne'), k = document.createElement('div'); k.className = 'kat'; k.innerHTML = SAHNELER.HARITA[t]; while (z.children.length > 1) z.firstChild.remove(); const eski = z.firstChild; z.append(k); if (!eski) return;
+  const z = $('sahne'), k = document.createElement('div'); k.className = 'kat'; while (z.children.length > 1) z.firstChild.remove(); const eski = z.firstChild, f = eski?.querySelector('.dogacan') && DOGA.foto(); if (f) eski.append(f); z.append(k); if (!DOGA.ac(k, t)) k.innerHTML = SAHNELER.HARITA[t]; if (!eski) return;
   if (sakin) return eski.remove(); const s = { duration: 480, easing: 'cubic-bezier(.3,0,.2,1)' };
   if (yon) { k.animate([{ transform: `translateX(${yon * 100}%)` }, { transform: 'none' }], s); eski.animate([{ transform: 'none' }, { transform: `translateX(${yon * -100}%)` }], { ...s, fill: 'forwards' }); } else k.animate([{ opacity: 0 }, { opacity: 1 }], s);
   const son = k.getAnimations()[0]; if (son) son.onfinish = () => eski.remove(); setTimeout(() => eski.remove(), 2500);
 }
+// 3 boyutlu doğa inince çizimin yerine geçer
+function dogaKoy() { const m = document.querySelector('#kapi .manzara'), k = $('sahne').lastElementChild; for (const e of [m, m ? null : k]) if (e && DOGA.ac(e, m ? GENEL : tur)) { const c = e.querySelector('.dogacan'), eski = [...e.children].filter(x => x !== c); if (sakin) eski.forEach(x => x.remove()); else c.animate([{ opacity: 0 }, { opacity: 1 }], 700).onfinish = () => eski.forEach(x => x.remove()); setTimeout(() => eski.forEach(x => x.remove()), 1500); } }
 const OK = yon => `<button type="button" class="ok" data-yon="${yon}" aria-label="${yon < 0 ? 'Önceki tür' : 'Sonraki tür'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter" aria-hidden="true"><path d="${yon < 0 ? 'M17 2L7 12l10 10' : 'M7 2l10 10L7 22'}"/></svg></button>`;
 function turYaz() { if ($('turad')) $('turad').textContent = DALLAR[tur]; if ($('turbilgi')) $('turbilgi').textContent = `${soruSayisi(tur)} soru${tur === GENEL ? ', her türden' : ''}`; if ($('turnokta')) $('turnokta').innerHTML = TURLER.map(t => `<i class="${t === tur ? 'on' : ''}"></i>`).join(''); }
 const turSecilir = () => !S && !DIVE.acik && !$('kapiad') && !SELAM.acik && !document.querySelector('dialog[open]') && (yonetici || !kod && !tema && $('harita'));
@@ -720,6 +759,7 @@ $('emekkapat').onclick = () => $('emek').close();
 // ---------- Kapı: siteye girince ilk görünen ekran ----------
 // Robert Koleji listesinden doğru bir ad yazan oyuna girer. Yarım kalan oyuna ya da odaya dönerken çıkmaz.
 const mobil = navigator.userAgentData?.mobile || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+const KAPI_NOT = 'Adınız listedeyse oyun açılır.' + (SIRALAMA.acik ? ' Adınız ve Reno Dive dereceniz günün sıralamasında görünür.' : '');
 function kapiAc() {
   const k = $('kapi'), kat = KARTLAR.findIndex(l => l.some(c => c.k === RC && c.q.endsWith('RC’30’dan bir öğrenci yaz.'))); if (kat < 0) return;
   const no = KARTLAR[kat].findIndex(c => c.k === RC && c.q.endsWith('RC’30’dan bir öğrenci yaz.')); let gecti = false;
@@ -727,15 +767,15 @@ function kapiAc() {
   k.innerHTML = `<div class="tanit"><h1>Renapolion</h1><p class="adres">${esc(location.host)}</p><p class="soz">Cevabın ne kadar nadirse o kadar ilerlersin.</p><div class="hap"><span>Ücretsiz</span><span>2-10 kişi</span></div></div>
     <div class="cihaz ${mobil ? 'telefon' : 'laptop'}"><div class="ekran"><div class="manzara" aria-hidden="true">${SAHNELER.HARITA[GENEL]}</div>
       <div class="sahnecik" aria-hidden="true"><div class="maket"><div class="mini">${MINI}<div>${SAHNELER.ORTA[GENEL]}</div></div><div class="yuzler">${ALTI.map(i => resim(i, 'sokak', 'tam')).join('')}</div></div></div>
-      <div class="kapisor"><label for="kapiad">Lütfen adınızı girin</label><small id="kapinot" role="status">Adınız listedeyse oyun açılır.</small></div>
+      <div class="kapisor"><label for="kapiad">Lütfen kendi adınızı girin</label><small id="kapinot" role="status">${KAPI_NOT}</small></div>
       <form id="kapiform" autocomplete="off"><input type="text" id="kapiad" maxlength="60" placeholder="Adınız" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="go">Gir</button></form></div></div>`;
   const ad = $('kapiad'), not = $('kapinot'), cihaz = k.querySelector('.cihaz');
   cihaz.onclick = e => { if (!e.target.closest('button,input')) ad.focus(); };
-  ad.oninput = () => { not.className = ''; not.textContent = 'Adınız listedeyse oyun açılır.'; };
+  ad.oninput = () => { not.className = ''; not.textContent = KAPI_NOT; };
   $('kapiform').onsubmit = e => {
     e.preventDefault(); if (gecti) return; if (!sade(ad.value)) return ad.focus();
-    if (!bul(kat, no, ad.value)) { not.className = 'yanlis'; not.textContent = 'Bu ad listede yok. Tekrar deneyin.'; ad.select(); if (!sakin) k.querySelector('.kapisor').animate([{ translate: '-7px' }, { translate: '7px' }, { translate: '-4px' }, { translate: '0' }], 260); return; }
-    gecti = true; ad.blur(); const bitir = () => { k.remove(); document.documentElement.classList.remove('kapida'); scrollTo(0, 0); };
+    const cv = bul(kat, no, ad.value); if (!cv) { not.className = 'yanlis'; not.textContent = 'Bu ad listede yok. Tekrar deneyin.'; ad.select(); if (!sakin) k.querySelector('.kapisor').animate([{ translate: '-7px' }, { translate: '7px' }, { translate: '-4px' }, { translate: '0' }], 260); return; }
+    gecti = true; ad.blur(); SIRALAMA.adKoy(sade(ad.value).includes(' ') ? cv.ad : adBicim(ad.value)); const bitir = () => { k.remove(); dogaKoy(); document.documentElement.classList.remove('kapida'); scrollTo(0, 0); };
     SELAM.ac({ ad: adBicim(ad.value), arka: SAHNELER.HARITA[GENEL] }); // ilk karakter karşılar, sonra oyun açılır
     if (sakin) return bitir(); // cihaz büyüyerek oyuna dönüşür
     document.documentElement.classList.remove('kapida'); k.style.pointerEvents = 'none'; cihaz.animate([{ scale: 1 }, { scale: 2.4 }], { duration: 520, easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); k.animate([{ opacity: 1 }, { opacity: 1, offset: .45 }, { opacity: 0 }], { duration: 520, fill: 'forwards' }); setTimeout(bitir, 520);
@@ -744,7 +784,7 @@ function kapiAc() {
 }
 
 // ---------- Açılış: yarım kalan oyuna ya da odaya dön ----------
-DIVE.kur({ nadirYukle, renalionAni }); turKoy(GENEL); const kayit = depo.al('oyun23'), konuk = depo.al('konuk');
+DIVE.kur({ nadirYukle, renalionAni, adBicim }); setTimeout(() => DOGA.yukle(dogaKoy), 200); turKoy(GENEL); const kayit = depo.al('oyun23'), konuk = depo.al('konuk');
 const kayitli = kayit && Object.hasOwn(TEMALAR, kayit.tema);
 if (!linkteki()) setTimeout(() => nadirYukle(), 1500); // davet linkiyle gelen telefonlar boşuna indirmesin
 if (kayitli && kayit.yerel && kayit.S) { temaKoy(kayit.tema); turKoy(DALLAR[kayit.tur] ? kayit.tur : GENEL); ben = null; motorKur(kayit.S, { kalan: kayit.kalan, gizli: kayit.gizli }); }
