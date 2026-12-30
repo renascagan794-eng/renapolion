@@ -1,7 +1,9 @@
 // Yedek yol: iki cihaz birbirine doğrudan bağlanamazsa (mobil veri, okul interneti) mesajlar herkese açık bir aktarma sunucusundan (MQTT) geçer.
 // Mesajlar oda kodundan üretilen anahtarla şifrelenir (AES-GCM), sunucu içeriği okuyamaz. Birkaç sunucu aynı anda denenir, biri yeter.
 const AKTARMA = (() => {
-  const SUNUCU = ['wss://test.mosquitto.org:8081/mqtt', 'wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+  const SUNUCU = ['wss://test.mosquitto.org:8081/mqtt', 'wss://mqtt.eclipseprojects.io/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://public.cloud.shiftr.io/'];
+  // Okul gibi ağlar 8081, 8084, 8884 kapılarını kapatır; shiftr.io'nun herkese açık sunucusu normal web kapısından (443) çalışır ve herkes için ortak olan public/public ile açılır.
+  const HERKESE = { 'wss://public.cloud.shiftr.io/': 'public' };
   const yaz = new TextEncoder(), oku = new TextDecoder(), hex = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join(''), rasgele = n => crypto.getRandomValues(new Uint8Array(n));
   const metin = s => { const b = yaz.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
   function paket(bas, govde) { const u = []; let n = govde.length; do { u.push(n % 128 | (n > 127 ? 128 : 0)); n = Math.floor(n / 128); } while (n); const p = new Uint8Array(1 + u.length + govde.length); p[0] = bas; p.set(u, 1); p.set(govde, 1 + u.length); return p; }
@@ -13,7 +15,7 @@ const AKTARMA = (() => {
       clearTimeout(bekle); if (bitti || w) return; tampon = new Uint8Array(0); son = Date.now();
       try { w = new WebSocket(adres, 'mqtt'); } catch { return; }
       w.binaryType = 'arraybuffer'; w.onclose = w.onerror = dusur;
-      w.onopen = () => { son = Date.now(); w.send(paket(0x10, [...metin('MQTT'), 4, 2, 0, 40, ...metin('rnl' + hex(rasgele(8)))])); };
+      w.onopen = () => { son = Date.now(); const h = HERKESE[adres]; w.send(paket(0x10, [...metin('MQTT'), 4, h ? 0xC2 : 2, 0, 40, ...metin('rnl' + hex(rasgele(8))), ...(h ? [...metin(h), ...metin(h)] : [])])); };
       w.onmessage = e => {
         son = Date.now(); const y = new Uint8Array(e.data), t = new Uint8Array(tampon.length + y.length); t.set(tampon); t.set(y, tampon.length); tampon = t;
         for (;;) {
