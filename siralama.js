@@ -8,10 +8,11 @@ const SIRALAMA = (() => {
   const api = {
     get acik() { return !!url; }, get ad() { return oku('renapolion-ad') || ''; }, adKoy(a) { koy('renapolion-ad', String(a).slice(0, 60)); }, dene(u) { url = u; },
     bak(x, bicim) { // adı RC'30 listesinde arar, düzgün yazılmış halini döner
-      const son = 'RC’30’dan bir öğrenci yaz.'; for (let kat = 0; kat < KARTLAR.length; kat++) { const i = KARTLAR[kat].findIndex(c => c.k === 7 && c.q.endsWith(son)); if (i >= 0) { const c = bul(kat, i, x); return c ? (sade(x).includes(' ') ? c.ad : bicim(x)) : null; } } return null;
+      const son = 'RC’30’dan bir öğrenci yaz.'; for (let kat = 0; kat < KARTLAR.length; kat++) { const i = KARTLAR[kat].findIndex(c => c.k === 7 && c.q.endsWith(son)); if (i >= 0) { const c = bul(kat, i, x); if (c) return sade(x).includes(' ') ? c.ad : bicim(x); break; } }
+      for (let kat = 0; kat < KARTLAR.length; kat++) for (let i = 0; i < KARTLAR[kat].length; i++) { const c = KARTLAR[kat][i], b = c.k === 7 && /karambol|JV|L9-F/.test(c.q) && bul(kat, i, x); if (b) return b.ad; } return null; // yalnız özel sorularda geçenler
     },
     async gonder(S) { // biten kazı bir kez gönderilir, olmazsa ekran bir daha açılınca yeniden denenir
-      if (!url || !api.ad || oku('renodive-gitti') === S.gun) return; try { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ gun: S.gun, ad: api.ad, metre: S.metre }), signal: sure() }); if ((await r.json()).tamam) koy('renodive-gitti', S.gun); } catch {}
+      if (!url || S.iptal || !api.ad || oku('renodive-gitti') === S.gun) return; try { const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ gun: S.gun, ad: api.ad, metre: S.metre }), signal: sure() }); if ((await r.json()).tamam) koy('renodive-gitti', S.gun); } catch {}
     },
     async yaz(e, gun) { // günün listesini verilen kutuya çizer
       if (!url || !e) return; if (!e.innerHTML) e.innerHTML = '<p class="not">Sıralama yükleniyor…</p>'; let l; try { l = (await (await fetch(url + '?gun=' + gun, { signal: sure() })).json()).liste; } catch {} if (!e.isConnected) return;

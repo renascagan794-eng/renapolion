@@ -3,8 +3,9 @@ const TUR = 24, YANLIS = -2; // yanlış cevabın cezası
 const ADIM = [1, 2, 3, 4, 5, 6, 7]; // cevabın nadirlik kademesine göre kaç adım ilerlenir: herkesin bildiği 1, Renapolion 6, Godalion 7
 const PUAN = [1, 2, 4, 7, 12, 20, 30]; // düelloda her doğru cevabın puanı; tek nadir cevap birkaç bilineni geçsin diye hızla artar
 const HAK = 3; // bir kartta kaç kez cevap denenebilir
-const SURE = { at: 40, kart: 20, tokatgir: 5, tokatvur: 4.8, tokatson: 6.5, patlama: 7.4, patla: 35, sonuc: 6, kare: 3.5, duelsec: 30, duelhazir: 4, duel: 30, duelson: 12 }; // saniye
+const SURE = { at: 40, kart: 20, tokatgir: 5, tokatvur: 4.8, tokatson: 6.5, patlama: 7.4, patla: 35, sonuc: 6, kare: 3.5, duelsec: 30, duelhazir: 4, duel: 30, duelson: 12, oylama: 10, oyson: 4.6 }; // saniye
 
+const HILE_CEZA = -5; // çoğunluk hile derse
 const TOKAT_YAZ = 12000; // tek ekranda "Biliyorum"a basanın yazma süresi (ms)
 // 0-23 arası kareler (7'ye 7 tahta). Tuzak oyuncuyu hep Güvenli Bölge'ye kaydırır, çünkü kayılan kare çalışmaz.
 // Tokat düellosu: 8 can, birinin canı bitene kadar sürer. bos: harfleri eksik cevap, normal: açık soru; sırayla döner. Soruyu ilk bilen tokadı atar.
@@ -189,7 +190,7 @@ const patUyar = (kalip, x) => { const a = [...kalip].filter(h => h !== ' '), b =
 const zarAt = () => 1 + Math.floor(Math.random() * 6);
 
 // ---------- Oyun ----------
-// S herkesin gördüğü durumdur. evre: at, cek, kart, sonuc, yuru, kare, duelsec, duelhazir, duel, duelson, tokatgir, tokat, tokatvur, tokatson, bitti. d: o evrenin bilgisi. oyuncular[i].at: odadan atıldı; sıralar kaymasın diye listede kalır ama hiçbir işe karışmaz.
+// S herkesin gördüğü durumdur. evre: at, cek, kart, sonuc, yuru, kare, duelsec, duelhazir, duel, duelson, tokatgir, tokat, tokatvur, tokatson, oylama, oyson, bitti. d: o evrenin bilgisi. oyuncular[i].at: odadan atıldı; sıralar kaymasın diye listede kalır ama hiçbir işe karışmaz.
 // adlar: bu oyunda söylenen cevaplar (bütün yazılışlarıyla). dur: odayı kuran oyunu durdurdu.
 // tur: seçilen tür (GENEL ise hepsi). g: aynı odada kazanılan oyun sayısı. ist: maç sonu ödülleri için. deste: tekrar oynarken kalan kartlardan devam edilir.
 // GORULEN: bu cihazda sorulmuş sorular. O türün bütün soruları bitene kadar, yeni oyunlarda bile aynı soru gelmez.
@@ -227,7 +228,7 @@ class Motor {
   kalan() { return this.bitis === null ? null : Math.max(0, this.bitis - (this.S.dur ? this.durAn : Date.now())); }
   kur(ms) { this.bitis = ms === null ? null : Date.now() + ms; this.durAn = Date.now(); }
   ad(i) { return this.S.oyuncular[i].ad; }
-  git(evre, sn, d = {}) { this.S.evre = evre; this.S.d = d; this.kur(sn ? sn * 1000 : null); this.hizlandir(); this.degisti(); }
+  git(evre, sn, d = {}) { if (['at', 'cek', 'patlama', 'duelsec'].includes(evre)) delete this.S.sup; this.S.evre = evre; this.S.d = d; this.kur(sn ? sn * 1000 : null); this.hizlandir(); this.degisti(); }
   // Bağlantısı kopan oyuncu oyunu bekletmesin.
   hizlandir() {
     const S = this.S, bekle = { at: [S.sira], kart: [S.sira], patla: [S.sira], duelsec: [S.sira] }[S.evre];
@@ -257,7 +258,7 @@ class Motor {
   cikar(k) {
     const S = this.S, o = S.oyuncular[k], d = S.d; if (!o || o.at) return; o.at = 1; o.on = false; o.atla = 0; S.hazir = S.hazir.filter(i => i !== k);
     if (S.evre === 'bitti') { if (!this.herkesHazir()) this.degisti(); return; }
-    S.msg = `${o.ad} oyundan çıkarıldı.`; if (['yuru', 'duelson', 'tokatson'].includes(S.evre) || ![S.sira, d.a, d.b].includes(k)) return this.degisti();
+    S.msg = `${o.ad} oyundan çıkarıldı.`; if (['yuru', 'duelson', 'tokatson', 'oylama', 'oyson'].includes(S.evre) || ![S.sira, d.a, d.b].includes(k)) return this.degisti();
     this.siradaki();
   }
   // Oyun bitince bağlı olan herkes "Tekrar oyna" derse yenisi başlar.
@@ -268,6 +269,8 @@ class Motor {
   // Bir oyuncunun hamlesi. k: oyuncunun sırası.
   yap(k, m) {
     const S = this.S, d = S.d; if (!m || !S.oyuncular[k] || S.oyuncular[k].at || S.dur) return;
+    if (m.t === 'cikti' || m.t === 'yapis') return this.supheli(k, m); if (m.t === 'oy') return this.oyVer(k, !!m.x);
+    if (m.t === 'cevap' && S.sup?.[k] && this.soruda(k)) S.sup[k].yaz = 1;
     if (m.t === 'at' && S.evre === 'at' && k === S.sira) this.at();
     else if (m.t === 'cevap' && S.evre === 'kart' && k === S.sira) this.cevapla(String(m.x || '').slice(0, 60));
     else if (m.t === 'cevap' && S.evre === 'patla' && k === S.sira) this.patCevapla(String(m.x || '').slice(0, 60));
@@ -284,12 +287,12 @@ class Motor {
     ({
       at: () => this.at(), cek: () => this.kartAc(), kart: () => d.bak ? this.bakildi(null) : this.sonuc('', null),
       patlama: () => this.git('patla', SURE.patla, { ...d }), patla: () => this.patBitti(false),
-      sonuc: () => this.yuru([[S.sira, d.m]], !d.pt), yuru: () => this.vardi(), kare: () => this.kareOyna(),
+      sonuc: () => this.bitir([[S.sira, d.m]], !d.pt, d.pt ? '' : d.ad || d.cevap), oylama: () => this.oyBitti(), oyson: () => this.oyla(d), yuru: () => this.vardi(), kare: () => this.kareOyna(),
       duelsec: () => { const r = S.oyuncular.map((_, i) => i).filter(i => i !== S.sira && !S.oyuncular[i].at); this.rakipSecildi(r[Math.floor(Math.random() * r.length)]); },
-      tokatgir: () => this.tokatSor(), tokat: () => this.tokatSure(), tokatvur: () => this.tokatDevam(), tokatson: () => this.yuru(d.kazanan === null ? [] : [[d.kazanan, 3], [d.kazanan === d.a ? d.b : d.a, -3]], false),
+      tokatgir: () => this.tokatSor(), tokat: () => this.tokatSure(), tokatvur: () => this.tokatDevam(), tokatson: () => this.bitir(d.kazanan === null ? [] : [[d.kazanan, 3], [d.kazanan === d.a ? d.b : d.a, -3]], false),
       duelhazir: () => this.duelAc(),
       duel: () => { if (this.yerel && d.kim === d.a) this.git('duelhazir', 0, { ...d, kim: d.b, son: {} }); else this.duelBitti(); }, // tek ekranda sırayla yazarlar
-      duelson: () => this.yuru(d.kazanan === null ? [] : [[d.kazanan, 3], [d.kazanan === d.a ? d.b : d.a, -3]], false),
+      duelson: () => this.bitir(d.kazanan === null ? [] : [[d.kazanan, 3], [d.kazanan === d.a ? d.b : d.a, -3]], false),
     })[S.evre]?.();
   }
 
@@ -323,6 +326,32 @@ class Motor {
     S.d = { ...S.d, yanlis, tekrar: 0 }; this.degisti();
   }
   sonuc(cevap, b) { const { kat, i } = this.S.d; if (b) { this.isle(this.S.sira, b); this.soylendi(this.S.d, b); } this.git('sonuc', SURE.sonuc + (b?.t >= 6 && !b.dus ? 3 : 0), { kat, i, cevap, t: b ? b.t : 0, ad: b ? b.ad : '', dus: b?.dus, m: b ? yari(ADIM[b.t - 1], b) : YANLIS }); }
+
+  // ---------- Hile oylaması ----------
+  // Soru ekrandayken sayfadan çıkan ya da yapıştıran (S.sup) sonra cevap da yazdıysa, sonuç belli olunca öbürleri 10 saniye oy verir.
+  // Bağlı oyuncuların yarısından fazlası "hile" derse o cevabın adımları silinir, oyuncu 5 geri gider. Oy vermeyen "yapmadı" sayılır. Aynı ekranda tek karar yeter.
+  soruda(k) { const S = this.S, d = S.d; return !!({ kart: [S.sira], patla: [S.sira], duel: [d.a, d.b], tokat: [d.a, d.b], tokatvur: [d.a, d.b] }[S.evre]?.includes(k)); }
+  supheli(k, m) {
+    const S = this.S, sn = Math.min(600, Math.round(+m.sn) || 0), y = m.t === 'yapis'; if (!this.soruda(k) || !y && sn < 1) return;
+    const s = (S.sup ||= {})[k] ||= { sn: 0, yap: 0, yaz: 0, ist: { ...S.oyuncular[k].ist } }; if (y) s.yap++; else s.sn += sn;
+    S.bant = { n: (S.bant?.n || 0) + 1, k, ...(y ? { yap: 1 } : { sn }) }; this.degisti();
+  }
+  bitir(h, z, cevap = '') { const S = this.S; this.oyla({ h, z, cevap, suclu: [], l: Object.keys(S.sup || {}).map(Number).filter(k => S.sup[k].yaz) }); }
+  secmen(k) { return this.yerel ? [0] : this.S.oyuncular.map((_, i) => i).filter(i => i !== k && this.S.oyuncular[i].on && !this.S.oyuncular[i].at); }
+  oyla({ h, z, cevap, suclu, l }) {
+    const S = this.S; l = l.filter(k => !S.oyuncular[k].at && this.secmen(k).length);
+    if (l.length) { const [k, ...kalan] = l, { sn, yap } = S.sup[k]; return this.git('oylama', SURE.oylama, { k, sn, yap, cevap, oy: {}, h, z, suclu, l: kalan }); }
+    if (!suclu.length) return this.yuru(h, z);
+    for (const k of suclu) S.oyuncular[k].ist = S.sup[k].ist; this.yuru([...suclu.map(k => [k, HILE_CEZA]), ...h.filter(([i, m]) => m > 0 && !suclu.includes(i))], false);
+  }
+  oyVer(k, x) {
+    const S = this.S, d = S.d, i = this.yerel ? 0 : k; if (S.evre !== 'oylama' || !this.secmen(d.k).includes(i) || i in d.oy) return;
+    S.d = { ...d, oy: { ...d.oy, [i]: x } }; if (this.secmen(d.k).every(j => j in S.d.oy)) this.oyBitti(); else this.degisti();
+  }
+  oyBitti() {
+    const d = this.S.d, evet = Object.values(d.oy).filter(Boolean).length, n = new Set([...this.secmen(d.k), ...Object.keys(d.oy).map(Number)]).size, hile = evet > n / 2;
+    this.git('oyson', hile ? SURE.oyson : 2.6, { ...d, hile, evet, n, suclu: hile ? [...d.suclu, d.k] : d.suclu });
+  }
 
   yuru(hamleler, zincir) {
     const S = this.S; let en = 0; const yazi = [];

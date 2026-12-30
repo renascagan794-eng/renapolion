@@ -1,6 +1,6 @@
 // Reno Dive: tek kişilik günlük kazı. Online oyundan bağımsızdır; sadece soruları (KARTLAR), cevap kontrolünü (bul, teyitEt) ve karakteri (UC) ortak kullanır.
 // Her gün herkese aynı 8 soru gelir. Doğru cevap nadirliğine göre 100-600 metre kazdırır.
-const DIVE = { SORU: 8, SURE: 25, METRE: 100, TURLER: [0, 1, 2, 3, 4, 5, 6, 7] };
+const DIVE = { CIKMA: 10, SORU: 8, SURE: 25, METRE: 100, TURLER: [0, 1, 2, 3, 4, 5, 6, 7] };
 const diveZar = t => () => { t = t + 0x6D2B79F5 | 0; let r = Math.imul(t ^ t >>> 15, 1 | t); r = r + Math.imul(r ^ r >>> 7, 61 | r) ^ r; return ((r ^ r >>> 14) >>> 0) / 4294967296; };
 const diveKar = (l, R) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 // Gün Türkiye saatiyle gece yarısı değişir.
@@ -18,7 +18,11 @@ class Kazi {
   get kart() { const [a, b] = this.S.sorular[this.S.n]; return KARTLAR[a][b]; }
   kalan() { return this.S.bak ? this.S.bak.kalan : Math.max(0, this.S.son - Date.now()); }
   sor() { const S = this.S; if (!['hazir', 'sonuc'].includes(S.evre)) return; if (S.evre === 'sonuc') { if (S.n + 1 >= DIVE.SORU) { S.evre = 'bitti'; return this.degisti(); } S.n++; } S.evre = 'soru'; S.yanlis = []; S.ayni = 0; S.son = Date.now() + DIVE.SURE * 1000; this.degisti(); }
-  tik() { if (this.S.evre === 'soru' && !this.S.bak && Date.now() >= this.S.son) this.yaz('', null); }
+  // Hile: soru ekrandayken 10 saniyeden uzun çıkan ya da bir şey kopyalayıp yapıştıranın kazısı iptal olur. cik: sayfadan çıktığı an (kayıtta durur, sayfayı kapatmak da çıkmaktır).
+  gitti() { const S = this.S; if (S.evre !== 'soru' || S.cik) return; S.cik = Date.now(); return true; }
+  geldi() { const S = this.S; if (!S.cik) return; if (S.evre === 'soru' && Date.now() - S.cik > DIVE.CIKMA * 1000) return this.iptal('sekme'); delete S.cik; }
+  iptal(ne) { const S = this.S; if (!['soru', 'sonuc'].includes(S.evre)) return; S.iptal = ne; S.evre = 'bitti'; delete S.bak; delete S.cik; this.degisti(); }
+  tik() { if (this.S.cik && Date.now() - this.S.cik > DIVE.CIKMA * 1000) return this.geldi(); if (this.S.evre === 'soru' && !this.S.bak && Date.now() >= this.S.son) this.yaz('', null); }
   cevapla(x) {
     const S = this.S, k = sade(x = String(x || '').slice(0, 60)); if (S.evre !== 'soru' || S.bak || !k) return; const [a, b] = S.sorular[S.n], c = bul(a, b, x); if (c) return this.yaz(x, c);
     if (S.yanlis.some(y => sade(y) === k)) { S.ayni++; return this.degisti(); }
@@ -27,7 +31,7 @@ class Kazi {
     return teyitEt(this.kart, x).then(c => { if (S.bak !== im) return; S.son = Date.now() + Math.max(im.kalan, 1500); delete S.bak; if (c) this.yaz(x, cevaplar(a, b).get(sade(c.ad)) || c); else this.olmadi(x); });
   }
   olmadi(x) { const S = this.S; S.ayni = 0; S.yanlis.push(x); if (S.yanlis.length >= HAK) this.yaz(x, null); else this.degisti(); }
-  yaz(x, c) { const S = this.S; S.liste.push({ t: c ? c.t : 0, ad: c ? c.ad : x }); S.metre += (c ? c.t : 0) * DIVE.METRE; S.evre = 'sonuc'; this.degisti(); }
+  yaz(x, c) { const S = this.S; delete S.cik; S.liste.push({ t: c ? c.t : 0, ad: c ? c.ad : x }); S.metre += (c ? c.t : 0) * DIVE.METRE; S.evre = 'sonuc'; this.degisti(); }
 }
 if (typeof document !== 'undefined') Object.defineProperties(DIVE, Object.getOwnPropertyDescriptors((() => {
   const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), m_ = n => n.toLocaleString('tr-TR') + ' m';
@@ -129,7 +133,7 @@ if (typeof document !== 'undefined') Object.defineProperties(DIVE, Object.getOwn
     const S = K.S; if (S.evre !== 'hazir') koy('renodive', { ...S, bak: undefined }); const yeni = hedef !== S.metre && S.evre === 'sonuc'; hedef = S.metre; if (yeni) { hiz = (hedef - g) / (sakin ? .01 : 1 + (hedef - g) / 400); } const im = S.evre + S.n; const ilk = im !== sonImza; sonImza = im; cikis = 0;
     $('dnokta').innerHTML = nokta(); $('dno').textContent = S.evre === 'bitti' ? tarih() : `Soru ${Math.min(S.n + 1, DIVE.SORU)}/${DIVE.SORU}`; const p = $('dpanel');
     if (S.evre === 'hazir') {
-      p.innerHTML = `<h2>Reno Dive</h2><p>Bugünün 8 sorusu herkese aynı gelir. Cevapların ne kadar nadirse kırıcıyla o kadar derine inersin.</p><div class="dtablo">${KADEMELER.map((k, i) => `<span style="--c:${RENK[i]}">${k}</span><b>${(i + 1) * 100} m</b>`).join('')}</div><p class="not">Her soruda ${DIVE.SURE} saniyen ve ${HAK} hakkın var. Bilemezsen yerinde kalırsın. Günde bir kez oynanır.</p>${SIRALAMA.acik && !SIRALAMA.ad ? `<form id="dadform" autocomplete="off"><label for="dad">Günün sıralamasına girmek için kendi adını yaz</label><input type="text" id="dad" maxlength="60" autocapitalize="words" autocorrect="off" spellcheck="false"><p class="not" id="dadnot">Adını ve dereceni herkes görür. Boş bırakırsan listeye girmezsin.</p></form>` : ''}<button class="go" id="dbasla">Kazmaya başla</button><div id="dsirala"></div>`; SIRALAMA.yaz($('dsirala'), S.gun);
+      p.innerHTML = `<h2>Reno Dive</h2><p>Bugünün 8 sorusu herkese aynı gelir. Cevapların ne kadar nadirse kırıcıyla o kadar derine inersin.</p><div class="dtablo">${KADEMELER.map((k, i) => `<span style="--c:${RENK[i]}">${k}</span><b>${(i + 1) * 100} m</b>`).join('')}</div><p class="not">Her soruda ${DIVE.SURE} saniyen ve ${HAK} hakkın var. Bilemezsen yerinde kalırsın. Günde bir kez oynanır.</p><p class="not"><b>Hile kuralı:</b> Soru ekrandayken ${DIVE.CIKMA} saniyeden uzun sayfadan çıkarsan ya da bir şey kopyalar, yapıştırırsan kazın iptal olur.</p>${SIRALAMA.acik && !SIRALAMA.ad ? `<form id="dadform" autocomplete="off"><label for="dad">Günün sıralamasına girmek için kendi adını yaz</label><input type="text" id="dad" maxlength="60" autocapitalize="words" autocorrect="off" spellcheck="false"><p class="not" id="dadnot">Adını ve dereceni herkes görür. Boş bırakırsan listeye girmezsin.</p></form>` : ''}<button class="go" id="dbasla">Kazmaya başla</button><div id="dsirala"></div>`; SIRALAMA.yaz($('dsirala'), S.gun);
       const b = $('dbasla'), bas = Date.now(), bak = () => { if (!b.isConnected) return; const h = typeof NADIR !== 'undefined' || Date.now() - bas > 20000; b.disabled = !h; b.textContent = h ? 'Kazmaya başla' : 'Cevap listesi iniyor…'; if (!h) setTimeout(bak, 250); }; bak(); b.onclick = () => { const a = $('dad'), v = a?.value.trim(); if (v) { const ad = SIRALAMA.bak(v, ek.adBicim); if (!ad) { $('dadnot').className = 'hak yanlis'; $('dadnot').textContent = 'Bu ad listede yok. Tekrar dene ya da boş bırak.'; return a.select(); } SIRALAMA.adKoy(ad); } K.sor(); }; if ($('dadform')) $('dadform').onsubmit = e => { e.preventDefault(); b.click(); }; return;
     }
     if (S.evre === 'soru') {
@@ -142,6 +146,10 @@ if (typeof document !== 'undefined') Object.defineProperties(DIVE, Object.getOwn
       p.innerHTML = `<div><span class="dal">${dalAdi(K.kart)}</span><p id="dsoru">${esc(K.kart.q)}</p></div><div class="dson" style="--c:${l.t ? RENK[l.t - 1] : '#2a2c33'}"><b class="num">${l.t ? KADEMELER[l.t - 1] : l.ad ? 'Olmadı' : 'Süre bitti'}</b>${l.ad ? `<span>${esc(l.ad)}</span>` : ''}<strong class="num">${l.t ? `+${l.t * 100} metre` : 'Yerinde kaldın'}</strong></div><button class="go" id="dileri">${son ? 'Sonucu gör' : 'Sonraki soru'}</button>`;
       const b = $('dileri'); b.onclick = () => K.sor(); b.disabled = g < hedef; if (!b.disabled) b.focus({ preventScroll: true }); if (yeni) { if (l.t >= 6) { ek.renalionAni?.(l.t); bekle = 2.1; } else { SES.cal('dogru', l.t); bekle = .25; } SES.tepki(l.t, l.t >= 6 ? .55 : .2); } else if (ilk && once) SES.cal('yanlis'); return;
     }
+    if (S.iptal) {
+      const ne = { yapistir: ['Cevabı yapıştırdın!', 'Cevap kutusuna yapıştırdığın için bugünkü kazın iptal oldu.'], kopya: ['Kopyaladın!', 'Kazı sırasında bir şey kopyaladığın için bugünkü kazın iptal oldu.'], sekme: ['Sayfadan çıktın!', `Soru ekrandayken ${DIVE.CIKMA} saniyeden uzun sayfadan çıktığın için bugünkü kazın iptal oldu.`] }[S.iptal];
+      p.innerHTML = `<h2>Kazı iptal</h2><p>${ne[1]} Derecen sıralamaya girmez.</p><p class="not">Yeni kazıya kalan: <b id="dyarin"></b></p><div id="dsirala"></div>`; SIRALAMA.yaz($('dsirala'), S.gun); if (ilk && once) { HILE.uyari(ne[0], 'Reno Dive iptal edildi.'); SES.cal('yanlis'); } return;
+    }
     SIRALAMA.gonder(S).then(() => K?.S === S && SIRALAMA.yaz($('dsirala'), S.gun)); const e = gecmis(), en = Math.max(...S.liste.map(l => l.t)); p.innerHTML = `<p class="not">${tarih()} kazısı bitti</p><strong class="num dbuyuk">${m_(S.metre)}</strong><p>${S.metre ? `${katman(S.metre)[1]} katmanına ulaştın. En nadir cevabın: <b>${KADEMELER[en - 1]}</b>.` : 'Bugün toprak sert çıktı.'}</p><div id="dsirala"></div><button class="go" id="dpaylas">Sonucu paylaş</button><p class="not">Yeni kazıya kalan: <b id="dyarin"></b></p><ol class="dliste">${S.liste.map((l, i) => `<li><span>${esc(KARTLAR[S.sorular[i][0]][S.sorular[i][1]].q)}<b>${l.t ? esc(l.ad) : l.ad ? `${esc(l.ad)}, yanlış` : 'Boş'}</b></span><em style="--c:${l.t ? RENK[l.t - 1] : '#2a2c33'}${l.t === 1 || l.t === 2 ? ';color:#101114' : ''}">${l.t * 100} m</em></li>`).join('')}</ol><div class="row"><div class="dkutu"><b class="num">${m_(e.en)}</b><span>En derin kazın</span></div><div class="dkutu"><b class="num">${e.seri} gün</b><span>Üst üste</span></div></div>`;
     $('dpaylas').onclick = e => paylas(e.currentTarget); if (ilk && once) SES.cal('kazan');
   }
@@ -149,9 +157,9 @@ if (typeof document !== 'undefined') Object.defineProperties(DIVE, Object.getOwn
     if (acikMi) return; acikMi = true; try { sessionStorage.setItem('dive', '1'); } catch {} ek.nadirYukle?.(); if (typeof TEPKI === 'undefined' && !document.getElementById('tepkijs')) document.head.append(Object.assign(document.createElement('script'), { id: 'tepkijs', src: 'tepki.js?v=1', onerror() { this.remove(); } })); document.documentElement.classList.add('dived'); const d = $('dive'); d.hidden = false; sonImza = ''; once = 0; W = H = 0; fy = 0; bekle = 0; gost = -1; parca = [];
     d.innerHTML = `<canvas id="dtoprak" aria-hidden="true"></canvas><div id="dkisi" aria-hidden="true">${typeof UC !== 'undefined' && UC ? '<canvas class="uc" data-k="sokak.0" data-giysi="isci" data-mod="bekle"></canvas>' : `<svg viewBox="0 0 100 100">${TEMALAR.sokak.kisiler[0].svg}</svg>`}</div><canvas id="donde" aria-hidden="true"></canvas>
       <div id="dust"><div><strong class="num" id="dmetre">0 m</strong><span id="dkat"></span></div><div class="dsag"><span id="dno"></span><div id="dnokta" aria-hidden="true"></div></div><button class="quiet" id="dkapat" aria-label="Reno Dive’dan çık">✕</button></div><section id="dpanel" aria-label="Reno Dive"></section>`;
-    $('dkapat').onclick = () => { if (K.S.evre === 'soru' && !cikis) { cikis = 1; $('dnot').innerHTML = '<p class="hak yanlis">Çıkarsan süre işlemeye devam eder. Çıkmak için bir daha bas.</p>'; return; } kapat(); };
-    K = new Kazi(oku('renodive'), degisti); g = hedef = K.S.metre; SES.menu(false); degisti(); requestAnimationFrame(dongu); if (typeof DOGA !== 'undefined' && !DOGA.hazir) DOGA.yukle(() => { gokyuzu = null; });
+    $('dkapat').onclick = () => { if (K.S.evre === 'soru' && !cikis) { cikis = 1; $('dnot').innerHTML = `<p class="hak yanlis">Çıkıp ${DIVE.CIKMA} saniyeden geç dönersen kazın iptal olur. Çıkmak için bir daha bas.</p>`; return; } kapat(); };
+    K = new Kazi(oku('renodive'), degisti); K.geldi(); g = hedef = K.S.metre; SES.menu(false); degisti(); requestAnimationFrame(dongu); if (typeof DOGA !== 'undefined' && !DOGA.hazir) DOGA.yukle(() => { gokyuzu = null; });
   }
-  function kapat() { acikMi = false; try { sessionStorage.removeItem('dive'); } catch {} document.documentElement.classList.remove('dived'); $('dive').hidden = true; $('dive').innerHTML = ''; tas = {}; gokyuzu = null; SES.menu(true); scrollTo(0, 0); }
-  return { ac, kapat, kur(e) { ek = e; }, get kazi() { return K; }, get acik() { return acikMi; } };
+  function kapat() { if (K.gitti()) koy('renodive', K.S); acikMi = false; try { sessionStorage.removeItem('dive'); } catch {} document.documentElement.classList.remove('dived'); $('dive').hidden = true; $('dive').innerHTML = ''; tas = {}; gokyuzu = null; SES.menu(true); scrollTo(0, 0); }
+  return { ac, kapat, gitti() { if (K.gitti()) koy('renodive', { ...K.S, bak: undefined }); }, geldi() { if (!K.S.cik) return; K.geldi(); if (K.S.evre === 'soru') koy('renodive', { ...K.S, bak: undefined }); }, iptal(ne) { K.iptal(ne); }, kur(e) { ek = e; }, get kazi() { return K; }, get acik() { return acikMi; } };
 })()));

@@ -271,6 +271,7 @@ header h1{text-shadow:0 3px 0 var(--sun),0 6px 0 var(--sunk),0 10px 18px #0008}
       <p><b>Düello:</b> İki oyuncu aynı soruya 30 saniye boyunca yazabildiği kadar cevap yazar. Her cevap puan getirir, nadir olan çok daha fazla getirir. Yanlış yazmanın cezası yok. Puanı çok olan kazanır.</p>
       <p><b>Ben de Katilime Aşıktım:</b> Rakibini seçersin, ikiniz tokat düellosuna çıkarsınız. İkinizin de 8 canı var. Soruyu ilk bilen tokadı atar. Cevap ne kadar nadirse o kadar can götürür: herkes bilir 1, bilindik 2, güzel cevap 3, nadir ve çok nadir 4, Renapolion 5 can. Canı biten kaybeder: kazanan 3 ileri, kaybeden 3 geri gider. Üst üste 5 soruyu kimse bilemezse canı çok olan kazanır.</p>
       <p><b>Tekrar:</b> Bir cevap aynı oyunda yeniden kullanılırsa adımı yarıya iner, küsurat atılır: 6 yerine 3, 3 yerine 1. En az 1 adım gidersin. Hangi soruda ve kimin söylediği fark etmez. Düelloda ve Ben de Katilime Aşıktım’da söylenenler oyunun kalanını etkilemez. Tokat düellosunun içinde aynı cevap yeniden söylenirse yarısı kadar can götürür.</p>
+      <p><b>Hile:</b> Soru sendeyken başka sekmeye ya da uygulamaya geçersen kaç saniye çıktığını herkes görür. Cevap yapıştırılamaz, denersen ekranda kocaman uyarı çıkar. Bunlardan sonra cevap yazarsan öbür oyuncular 10 saniye oy verir. Çoğunluk hile derse o cevaptan kazandığın adımlar silinir ve 5 adım geri gidersin.</p>
       <p><b>Durdurma:</b> Odayı kuran oyunu istediği an durdurup türü değiştirebilir. Süre o sırada işlemez.</p>
       <p><b>Oyuncu atma:</b> Online oyunda odayı kuran, oyuncu listesindeki çarpıya basıp birini odadan atabilir.</p>
       <p><b>Patlama:</b> Bir bina patlar, parçaları birleşip bir soru ve çoğu harfi eksik bir cevap olur. Cevabı 35 saniyede yazarsan 3 adım ileri, yazamazsan 2 adım geri gidersin. İstediğin kadar deneyebilirsin.</p>
@@ -308,7 +309,7 @@ header h1{text-shadow:0 3px 0 var(--sun),0 6px 0 var(--sunk),0 10px 18px #0008}
 <script src="kartlar2.js?v=25"></script>
 <script src="ingilizce.js?v=4"></script>
 <script src="teyit.js?v=10"></script>
-<script src="motor.js?v=32"></script>
+<script src="motor.js?v=33"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="hareket.js?v=1"></script>
 <script src="karakterler3d.js?v=38"></script>
@@ -316,12 +317,13 @@ header h1{text-shadow:0 3px 0 var(--sun),0 6px 0 var(--sunk),0 10px 18px #0008}
 <script src="ses.js?v=18"></script>
 <script src="sahneler.js?v=16"></script>
 <script src="temalar.js?v=20"></script>
-<script src="siralama.js?v=2"></script>
-<script src="dive.js?v=6"></script>
+<script src="siralama.js?v=3"></script>
+<script src="dive.js?v=7"></script>
 <script src="patlama.js?v=3"></script>
 <script src="tokat.js?v=6"></script>
 <script src="kazanma.js?v=3"></script>
 <script src="selam.js?v=2"></script>
+<script src="hile.js?v=1"></script>
 <script src="aktarma.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
@@ -334,7 +336,7 @@ const KARELER = {
   tuzak: { n: 'Tuzak', c: 'var(--tuzak)', d: '2 adım geri git.', i: '<path d="M3 7l3 8 3-8 3 8 3-8 3 8 3-8M3 20h18"/>' },
   duello: { n: 'Düello', c: 'var(--duello)', d: 'Bir rakip seç. 30 saniyede daha çok ve daha nadir cevap yazan 3 ileri, diğeri 3 geri gider.', i: '<path d="M5 4l13 14M19 4L6 18M3 15l6 6M21 15l-6 6"/>' },
   delik: { n: 'Kara Delik', c: 'var(--delik)', d: 'Bir tur beklersin.', i: '<path d="M12 12a2 2 0 0 1 3 2 5 5 0 0 1-8-1 7 7 0 0 1 12-4 9 9 0 0 1-3 12"/>' },
-  tokat: { n: 'Ben de Katilime Aşıktım', c: '#7a1230', y: '#ffd95a', d: 'Bir rakip seç, tokat düellosuna çıkın. 12’şer canınız var: soruyu ilk bilen tokadı atar, nadir cevap daha çok can götürür. Canı biten kaybeder. Kazanan 3 ileri, kaybeden 3 geri gider.', i: '<path d="M7 12V6a1.500 1.500 0 0 1 3 0v5V4a1.500 1.500 0 0 1 3 0v7V5a1.500 1.500 0 0 1 3 0v7V8a1.500 1.500 0 0 1 3 0v7a6 6 0 0 1-6 6h-1c-3 0-4-1.500-5.500-4L4 14a1.500 1.500 0 0 1 2.500-1.500z"/>' },
+  tokat: { n: 'Ben de Katilime Aşıktım', c: '#7a1230', y: '#ffd95a', d: 'Bir rakip seç, tokat düellosuna çıkın. 8’er canınız var: soruyu ilk bilen tokadı atar, nadir cevap daha çok can götürür. Canı biten kaybeder. Kazanan 3 ileri, kaybeden 3 geri gider.', i: '<path d="M7 12V6a1.500 1.500 0 0 1 3 0v5V4a1.500 1.500 0 0 1 3 0v7V5a1.500 1.500 0 0 1 3 0v7V8a1.500 1.500 0 0 1 3 0v7a6 6 0 0 1-6 6h-1c-3 0-4-1.500-5.500-4L4 14a1.500 1.500 0 0 1 2.500-1.500z"/>' },
   patlama: { n: 'Patlama', c: '#d9651a', y: '#241004', d: 'Bir bina patlar, parçalarından soru ve harfleri eksik bir cevap oluşur. 35 saniyede tamamlarsan 3 ileri, tamamlayamazsan 2 geri gidersin.', i: '<path d="M12 2l2 6 6-3-3 6 5 2-6 2 2 6-5-4-4 5-1-6-6 1 4-5-4-4 6 1z"/>' },
   kader: { n: 'Kader Zarı', c: 'var(--kader)', y: 'var(--koyu)', d: 'Zar atılır. Çift gelirse 3 ileri, tek gelirse 3 geri gidersin. 21. karede çift gelirse oyunu kazanırsın.', i: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>' },
 };
@@ -397,7 +399,7 @@ let kisiler = '';
 const MINI = Array.from({ length: TUR }, (_, n) => { const [r, c] = hucre(n), t = KARELER[ROTA[n]]; return `<i style="--c:${t ? t.c : '#f3f3f5'};grid-area:${r + 1}/${c + 1}"></i>`; }).join('');
 
 function ciz() {
-  $('giris').hidden = !!S; $('oyun').hidden = !S; SES.menu(!S, S?.evre === 'bitti'); sonCiz(); if (!S) { durCiz(); kartImza = ''; sesImza = null; if ($('card').open) $('card').close(); return girisCiz(); }
+  $('giris').hidden = !!S; $('oyun').hidden = !S; SES.menu(!S, S?.evre === 'bitti'); sonCiz(); if (!S) { hileCiz(); durCiz(); kartImza = ''; sesImza = null; if ($('card').open) $('card').close(); return girisCiz(); }
   zarSesYukle(); $('turyaz').textContent = DALLAR[S.tur];
   const imza = tema + S.oyuncular.map(o => o.hayvan).join(); $('grid').classList.toggle('cok', S.oyuncular.length > 4); $('grid').classList.toggle('kalabalik', S.oyuncular.length > 6); $('who').classList.toggle('kalabalik', S.oyuncular.length > 6);
   if (imza !== kisiler) {
@@ -417,8 +419,22 @@ function ciz() {
   const atabilir = S.evre === 'at' && benimSira();
   $('deste').disabled = !atabilir; $('roll').disabled = S.evre !== 'bitti' && !atabilir; $('deste').classList.toggle('hazir', atabilir);
   $('roll').textContent = S.evre === 'bitti' ? 'Sonuçlar' : 'Kart çek';
-  desteCiz(); kartCiz(); olay(); durCiz();
+  desteCiz(); kartCiz(); olay(); durCiz(); hileCiz();
 }
+// ---------- Hile: takip, uyarı ve oylama (hile.js) ----------
+function hileCiz() {
+  if (!S) { HILE.soru(null); HILE.oylama(null); hileIm = ''; return HILE.sifirla(); }
+  const e = S.evre, d = S.d, yerel = ben === null, kim = yerel ? e === 'kart' || e === 'patla' ? S.sira : d.kim : ben, oynar = { kart: [S.sira], patla: [S.sira], duel: [d.a, d.b], tokat: [d.a, d.b] }[e]?.includes(kim); hileKim = oynar ? kim : null;
+  HILE.soru(oynar && !S.dur ? [e, d.kat, d.i, d.no, kim].join() : null);
+  if (HILE.yeniBant(S.bant)) { const b = S.bant, sen = !yerel && b.k === ben; if (!b.yap) HILE.bant(sen ? `👀 ${b.sn} saniye sayfadan çıktın, herkes gördü.` : `👀 ${adi(b.k)} ${b.sn} saniye sayfadan çıktı.`); else if (!yerel && !sen) { if (oynar) HILE.bant(`📋 ${adi(b.k)} cevabı yapıştırdı!`); else { HILE.uyari(`${adi(b.k)} cevabı yapıştırdı!`, 'Cevap yazarsa oylama açılacak.'); SES.cal('yanlis'); } } }
+  HILE.oylama(e === 'oylama' && !S.dur ? { ad: adi(d.k), sn: d.sn, yap: d.yap, cevap: d.cevap, benim: !yerel && d.k === ben, yerel, oyum: yerel ? undefined : d.oy[ben], verilen: Object.keys(d.oy).length, toplam: S.oyuncular.filter((o, i) => i !== d.k && o.on && !o.at).length, ver: x => hamle({ t: 'oy', x }) } : null);
+  const im = e === 'oyson' ? [d.k, d.hile, d.l.length].join() : e === 'oylama' ? 'oy' + d.k : ''; if (im === hileIm) return; hileIm = im;
+  if (e === 'oylama') SES.cal('duello'); if (e !== 'oyson') return; const oy = yerel ? '' : ` ${d.n} oydan ${d.evet} tanesi hile dedi.`;
+  if (d.hile) { HILE.uyari('Hileci paket', `${adi(d.k)} için ceza: 5 adım geri.${oy}`, true, 4400); SES.cal('patlama'); salla(1); } else HILE.bant(`${adi(d.k)} aklandı, oyun devam ediyor.${oy}`);
+}
+let hileIm = '', hileKim = null;
+const hileYolla = (m, n = 0) => { if (motor || hat?.open) hamle(m); else if (n < 12) setTimeout(() => hileYolla(m, n + 1), 400); }; // telefon uykudan dönerken bağlantı henüz yoksa
+HILE.kur({ cikti: sn => { if (S && hileKim !== null) hileYolla({ t: 'cikti', sn, k: hileKim }); }, yapisti: () => { if (!S || hileKim === null) return; HILE.uyari('Cevabı yapıştırdın!', ben === null ? 'Yapıştırmak yasak, kendin yaz.' : 'Yapıştırmak yasak. Herkes gördü.'); SES.cal('yanlis'); salla(.8); hileYolla({ t: 'yapis', k: hileKim }); } });
 // ---------- Maç sonu ----------
 let sonImza = '';
 function sonCiz() {
@@ -568,7 +584,7 @@ $('ses').onclick = () => { SES.ac(!SES.acik); sesDugme(); }; sesDugme();
 $('card').addEventListener('cancel', e => e.preventDefault());
 let gonderilen = '';
 setInterval(() => { // geri sayım
-  if (!S) { TOKATLA.koy(null); PATLA.koy(''); return; } if (S.dur) return; const e = S.evre; PATLA.sure(e === 'patla' && bitis !== null ? Math.max(0, bitis - Date.now()) : null); if (e === 'patla' && bitis - Date.now() < 350) { const g = $('pyaz'); if (g && sade(g.value) && !g.dataset.son) { g.dataset.son = 1; g.form.requestSubmit(); } } if (e === 'tokat' && bitis !== null) { const k = Math.max(0, bitis - Date.now()), g = $('tyaz'); TOKATLA.sure(S.d.son_ ? 0 : k); if (k < 350 && g && sade(g.value) && !g.dataset.son) { g.dataset.son = 1; g.form.requestSubmit(); } } const say = ['kart', 'duel', 'duelsec'].includes(e) && bitis !== null; $('clock').hidden = !say; if (!say) return;
+  if (!S) { TOKATLA.koy(null); PATLA.koy(''); return; } if (S.dur) return; const e = S.evre; if (e === 'oylama') HILE.sure(Math.max(0, bitis - Date.now()) / SURE.oylama / 1000); PATLA.sure(e === 'patla' && bitis !== null ? Math.max(0, bitis - Date.now()) : null); if (e === 'patla' && bitis - Date.now() < 350) { const g = $('pyaz'); if (g && sade(g.value) && !g.dataset.son) { g.dataset.son = 1; g.form.requestSubmit(); } } if (e === 'tokat' && bitis !== null) { const k = Math.max(0, bitis - Date.now()), g = $('tyaz'); TOKATLA.sure(S.d.son_ ? 0 : k); if (k < 350 && g && sade(g.value) && !g.dataset.son) { g.dataset.son = 1; g.form.requestSubmit(); } } const say = ['kart', 'duel', 'duelsec'].includes(e) && bitis !== null; $('clock').hidden = !say; if (!say) return;
   const k = S.d.bak ? S.d.bak.kalan ?? 0 : S.d.son_ ? 0 : Math.max(0, bitis - Date.now()), top = SURE[e] * 1000; $('clock').querySelector('b').style.width = Math.min(100, 100 * k / top) + '%'; $('clock').querySelector('span').textContent = Math.ceil(k / 1000); $('clock').classList.toggle('late', k <= 3000);
   if (e === 'duelsec') return;
   const g = $('cevap'); if (k < 350 && g && sade(g.value) && gonderilen !== g.dataset.k) { gonderilen = g.dataset.k; $('form').requestSubmit(); } // süre biterken yarım kalan yazı da sayılır
