@@ -10,7 +10,7 @@ const TOKATLA = (() => {
 #tokat canvas:not(.dogafon){position:fixed;left:0;bottom:0;width:100%;height:64vh;pointer-events:none}#tokat canvas.trib{inset:0;height:100%}#tokat canvas.toz{inset:0;height:100%}
 #tokat .tust{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;padding:max(12px,env(safe-area-inset-top)) clamp(12px,3vw,40px) 0}
 #tokat .kose{min-width:0}#tokat .kose:last-child{text-align:right}#tokat .kose b{display:block;font-size:clamp(16px,2.4vw,24px);line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tokat .can{display:inline-grid;grid-template-columns:repeat(6,auto);gap:3px;margin-top:4px}#tokat .can svg{width:clamp(15px,2vw,24px);fill:#ff4553}#tokat .can svg.yok{fill:#ffffff26}#tokat .can svg.gitti{animation:tcan .6s}@keyframes tcan{0%{fill:#fff;transform:scale(1.9)}60%{fill:#ff4553;transform:scale(.7)}}
+#tokat .can{display:inline-grid;grid-template-columns:repeat(4,auto);gap:3px;margin-top:4px}#tokat .can svg{width:clamp(15px,2vw,24px);fill:#ff4553}#tokat .can svg.yok{fill:#ffffff26}#tokat .can svg.gitti{animation:tcan .6s}@keyframes tcan{0%{fill:#fff;transform:scale(1.9)}60%{fill:#ff4553;transform:scale(.7)}}
 #tokat .torta{text-align:center;font-weight:800;font-size:15px}#tokat .tsure{display:block;font:400 clamp(30px,5vw,54px)/1 var(--baslik);font-variant-numeric:tabular-nums;min-height:1em}#tokat .tsure.late{color:#ff6a5c}
 #tokat .tsoru{position:relative;display:grid;justify-items:center;gap:10px;width:min(100%,760px);margin:clamp(6px,1.6vh,18px) auto 0;padding:0 14px;text-align:center}
 #tokat .ttip{background:#fff;color:#15131a;font-weight:800;font-size:15px;padding:4px 12px}

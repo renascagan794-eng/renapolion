@@ -269,7 +269,7 @@ header h1{text-shadow:0 3px 0 var(--sun),0 6px 0 var(--sunk),0 10px 18px #0008}
       <div class="kademe" id="kademe"></div>
       <p>Cevabı oyun kontrol eder. Listesinde olmayan cevap yanlış sayılır. Küçük yazım hataları sorun olmaz.</p>
       <p><b>Düello:</b> İki oyuncu aynı soruya 30 saniye boyunca yazabildiği kadar cevap yazar. Her cevap puan getirir, nadir olan çok daha fazla getirir. Yanlış yazmanın cezası yok. Puanı çok olan kazanır.</p>
-      <p><b>Ben de Katilime Aşıktım:</b> Rakibini seçersin, ikiniz tokat düellosuna çıkarsınız. İkinizin de 12 canı var. Soruyu ilk bilen tokadı atar. Cevap ne kadar nadirse o kadar can götürür: herkes bilir 1, bilindik 2, güzel cevap 3, nadir ve çok nadir 4, Renapolion 5 can. Canı biten kaybeder: kazanan 3 ileri, kaybeden 3 geri gider. Üst üste 5 soruyu kimse bilemezse canı çok olan kazanır.</p>
+      <p><b>Ben de Katilime Aşıktım:</b> Rakibini seçersin, ikiniz tokat düellosuna çıkarsınız. İkinizin de 8 canı var. Soruyu ilk bilen tokadı atar. Cevap ne kadar nadirse o kadar can götürür: herkes bilir 1, bilindik 2, güzel cevap 3, nadir ve çok nadir 4, Renapolion 5 can. Canı biten kaybeder: kazanan 3 ileri, kaybeden 3 geri gider. Üst üste 5 soruyu kimse bilemezse canı çok olan kazanır.</p>
       <p><b>Tekrar:</b> Bir cevap aynı oyunda yeniden kullanılırsa adımı yarıya iner, küsurat atılır: 6 yerine 3, 3 yerine 1. En az 1 adım gidersin. Hangi soruda ve kimin söylediği fark etmez. Düelloda ve Ben de Katilime Aşıktım’da söylenenler oyunun kalanını etkilemez. Tokat düellosunun içinde aynı cevap yeniden söylenirse yarısı kadar can götürür.</p>
       <p><b>Durdurma:</b> Odayı kuran oyunu istediği an durdurup türü değiştirebilir. Süre o sırada işlemez.</p>
       <p><b>Oyuncu atma:</b> Online oyunda odayı kuran, oyuncu listesindeki çarpıya basıp birini odadan atabilir.</p>
@@ -305,10 +305,10 @@ header h1{text-shadow:0 3px 0 var(--sun),0 6px 0 var(--sunk),0 10px 18px #0008}
 
 <script src="emegi-gecenler.js?v=15"></script>
 <script src="kartlar.js?v=14"></script>
-<script src="kartlar2.js?v=23"></script>
+<script src="kartlar2.js?v=25"></script>
 <script src="ingilizce.js?v=4"></script>
-<script src="teyit.js?v=8"></script>
-<script src="motor.js?v=31"></script>
+<script src="teyit.js?v=10"></script>
+<script src="motor.js?v=32"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="hareket.js?v=1"></script>
 <script src="karakterler3d.js?v=38"></script>
@@ -319,7 +319,7 @@ header h1{text-shadow:0 3px 0 var(--sun),0 6px 0 var(--sunk),0 10px 18px #0008}
 <script src="siralama.js?v=2"></script>
 <script src="dive.js?v=6"></script>
 <script src="patlama.js?v=3"></script>
-<script src="tokat.js?v=5"></script>
+<script src="tokat.js?v=6"></script>
 <script src="kazanma.js?v=3"></script>
 <script src="selam.js?v=2"></script>
 <script src="aktarma.js?v=1"></script>
@@ -441,7 +441,7 @@ const yeniden = () => { // galibiyetler ve kalan kartlar korunur, atılanlar yen
 let yerelG = {}; // aynı ekranda oynarken karakterlerin galibiyetleri
 function turDon() { // türü değiştirmek için odaya ya da giriş ekranına dönülür
   const eski = S.oyuncular; motor = null; S = null; bitis = null; kisiler = '';
-  if (yonetici) { oda.forEach((o, i) => o.g = eski[i].g); oda = oda.filter((o, i) => !i || o.on && !eski[i].at); yay(); sakla(); } else { eski.forEach(o => yerelG[o.hayvan] = o.g); ben = -1; temaKoy(null); depo.sil('oyun23'); }
+  if (yonetici) { oda.forEach((o, i) => o.g = eski[i].g); oda = oda.filter((o, i) => !i || o.on && !eski[i].at); yay(); sakla(); } else { eski.forEach(o => yerelG[o.hayvan] = o.g); ben = -1; temaKoy(null); depo.sil('oyun25'); }
   ciz(); scrollTo(0, 0);
 }
 // ---------- Durdurma: odayı kuran oyunu durdurur, isterse türü değiştirir ----------
@@ -576,7 +576,7 @@ setInterval(() => { // geri sayım
 
 // ---------- Oyunu yöneten ekran ----------
 let cikiyor = false; // çıkarken kopan bağlantılar oyunu yeniden kaydetmesin
-function sakla() { if (!cikiyor && (motor || yonetici)) depo.koy('oyun23', { tema, tur, yerel: ben === null, kod, atilanlar, oda: oda.map(o => ({ pid: o.pid, ad: o.ad, hayvan: o.hayvan, g: o.g })), S: motor && S, gizli: motor?.gizli, kalan: motor?.kalan() }); }
+function sakla() { if (!cikiyor && (motor || yonetici)) depo.koy('oyun25', { tema, tur, yerel: ben === null, kod, atilanlar, oda: oda.map(o => ({ pid: o.pid, ad: o.ad, hayvan: o.hayvan, g: o.g })), S: motor && S, gizli: motor?.gizli, kalan: motor?.kalan() }); }
 function degisti() { S = motor.S; bitis = motor.bitis; yay(); ciz(); sakla(); }
 // Nadir cevap listesi büyük olduğu için sadece cevapları denetleyen cihazda (odayı kuran ya da tek ekran) iner; inene kadar kartların kendi listeleri geçerlidir.
 let nadirIndi = false;
@@ -734,7 +734,7 @@ function girisIci() {
   if (online) { $('isim').oninput = () => { isim = $('isim').value.slice(0, 14); benYaz(); }; $('kur').onclick = () => { odaKur(); ciz(); }; }
   else $('yerelbasla').onclick = () => { ben = null; motorKur(yeniOyun(secili.map((h, i) => ({ ad: kisi(i), hayvan: h, g: yerelG[h] })), tur)); scrollTo(0, 0); };
 }
-function cik() { cikiyor = true; depo.sil('oyun23'); depo.sil('konuk'); if (!depo.al('davetli')) depo.koy('kapigec', 1); depo.sil('davetli'); es?.destroy(); history.replaceState(null, '', location.pathname + location.search); location.reload(); }
+function cik() { cikiyor = true; depo.sil('oyun25'); depo.sil('konuk'); if (!depo.al('davetli')) depo.koy('kapigec', 1); depo.sil('davetli'); es?.destroy(); history.replaceState(null, '', location.pathname + location.search); location.reload(); }
 let onaylanan = null; // onay penceresinde "evet" denince yapılacak iş
 function onayla(baslik, yazi, evet, is) { $('onayq').textContent = baslik; $('onayp').textContent = yazi; $('evet').textContent = evet; onaylanan = is; if (!$('onay').open) $('onay').showModal(); }
 $('cik').onclick = () => onayla('Oyundan çık', yonetici ? 'Oda kapanır ve oyun herkes için biter.' : ben === null ? 'Bu oyun silinir.' : 'Oyundan ayrılırsın, diğerleri devam eder.', 'Çık', cik);
@@ -774,7 +774,7 @@ function kapiAc() {
   ad.oninput = () => { not.className = ''; not.textContent = KAPI_NOT; };
   $('kapiform').onsubmit = e => {
     e.preventDefault(); if (gecti) return; if (!sade(ad.value)) return ad.focus();
-    const cv = bul(kat, no, ad.value); if (!cv) { not.className = 'yanlis'; not.textContent = 'Bu ad listede yok. Tekrar deneyin.'; ad.select(); if (!sakin) k.querySelector('.kapisor').animate([{ translate: '-7px' }, { translate: '7px' }, { translate: '-4px' }, { translate: '0' }], 260); return; }
+    let cv = bul(kat, no, ad.value); KARTLAR.forEach((l, z) => l.forEach((c, i) => { if (!cv && c.k === RC && /karambol|JV|L9-F/.test(c.q)) cv = bul(z, i, ad.value); })); if (!cv) { not.className = 'yanlis'; not.textContent = 'Bu ad listede yok. Tekrar deneyin.'; ad.select(); if (!sakin) k.querySelector('.kapisor').animate([{ translate: '-7px' }, { translate: '7px' }, { translate: '-4px' }, { translate: '0' }], 260); return; }
     gecti = true; ad.blur(); SIRALAMA.adKoy(sade(ad.value).includes(' ') ? cv.ad : adBicim(ad.value)); const bitir = () => { k.remove(); dogaKoy(); document.documentElement.classList.remove('kapida'); scrollTo(0, 0); };
     SELAM.ac({ ad: adBicim(ad.value), arka: SAHNELER.HARITA[GENEL] }); // ilk karakter karşılar, sonra oyun açılır
     if (sakin) return bitir(); // cihaz büyüyerek oyuna dönüşür
@@ -784,7 +784,7 @@ function kapiAc() {
 }
 
 // ---------- Açılış: yarım kalan oyuna ya da odaya dön ----------
-DIVE.kur({ nadirYukle, renalionAni, adBicim }); setTimeout(() => DOGA.yukle(dogaKoy), 200); turKoy(GENEL); const kayit = depo.al('oyun23'), konuk = depo.al('konuk');
+DIVE.kur({ nadirYukle, renalionAni, adBicim }); setTimeout(() => DOGA.yukle(dogaKoy), 200); turKoy(GENEL); const kayit = depo.al('oyun25'), konuk = depo.al('konuk');
 const kayitli = kayit && Object.hasOwn(TEMALAR, kayit.tema);
 if (!linkteki()) setTimeout(() => nadirYukle(), 1500); // davet linkiyle gelen telefonlar boşuna indirmesin
 if (kayitli && kayit.yerel && kayit.S) { temaKoy(kayit.tema); turKoy(DALLAR[kayit.tur] ? kayit.tur : GENEL); ben = null; motorKur(kayit.S, { kalan: kayit.kalan, gizli: kayit.gizli }); }

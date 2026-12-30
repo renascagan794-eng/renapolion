@@ -7,9 +7,9 @@ const SURE = { at: 40, kart: 20, tokatgir: 5, tokatvur: 4.8, tokatson: 6.5, patl
 
 const TOKAT_YAZ = 12000; // tek ekranda "Biliyorum"a basanın yazma süresi (ms)
 // 0-23 arası kareler (7'ye 7 tahta). Tuzak oyuncuyu hep Güvenli Bölge'ye kaydırır, çünkü kayılan kare çalışmaz.
-// Tokat düellosu: 12 can, birinin canı bitene kadar sürer. bos: harfleri eksik cevap, normal: açık soru; sırayla döner. Soruyu ilk bilen tokadı atar.
+// Tokat düellosu: 8 can, birinin canı bitene kadar sürer. bos: harfleri eksik cevap, normal: açık soru; sırayla döner. Soruyu ilk bilen tokadı atar.
 // HASAR: cevabın kademesine göre tokadın götürdüğü can. TOKAT_KURU: üst üste bu kadar soruyu kimse bilemezse canı çok olan kazanır, oyun takılmaz.
-const CAN = 12, HASAR = [1, 2, 3, 4, 4, 5, 5], TOKAT = ['bos', 'normal', 'normal'], TOKAT_SURE = { bos: 30, normal: 20 }, TOKAT_KURU = 5;
+const CAN = 8, HASAR = [1, 2, 3, 4, 4, 5, 5], TOKAT = ['bos', 'normal', 'normal'], TOKAT_SURE = { bos: 30, normal: 20 }, TOKAT_KURU = 5;
 const ROTA = ['baslangic', 'guvenli', 'duello', 'guvenli', 'patlama', 'tuzak', 'guvenli', 'duello', 'guvenli', 'tokat', 'kader', 'patlama', 'guvenli', 'duello', 'guvenli', 'delik', 'guvenli', 'tokat', 'tuzak', 'guvenli', 'patlama', 'kader', 'guvenli', 'duello'];
 
 // ---------- Cevap kontrolü ----------
@@ -117,18 +117,18 @@ function rcBul(kart, metin) {
     if (i < k.length - 1 && (g = RC_GIZLI[ozet(a + k[i + 1] + k[i] + k.slice(i + 2))])) break;
     for (const h of H) { if (g = RC_GIZLI[ozet(a + h + k.slice(i))] || i < k.length && RC_GIZLI[ozet(a + h + b)]) break dis; }
   }
-  const cevabi = n => kart.a.some(l => l.split(', ').includes(String(n)));
+  const kademe = n => kart.a.findIndex(l => l.split(', ').includes(String(n))) + 1, cevabi = n => kademe(n) > 0; // kademe karttaki sıradan gelir, çünkü bazı soruların kendi listesi var
   if (/soyad/.test(kart.q)) { // soru soyadını soruyorsa sadece ön ad yetmez
-    const s = g && sade(RC_LISTE()[g[0]]?.s || ''); return s && cevabi(g[0]) && k.length > s.length + 1 && (k.endsWith(s) || s.length > 3 && [-1, 0, 1].some(f => uzaklik(k.slice(-s.length - f), s) < 2)) ? { t: rcT(g[0], g[1]), ad: adBicim(metin), no: g[0] } : null;
+    const s = g && sade(RC_LISTE()[g[0]]?.s || ''); return s && cevabi(g[0]) && k.length > s.length + 1 && (k.endsWith(s) || s.length > 3 && [-1, 0, 1].some(f => uzaklik(k.slice(-s.length - f), s) < 2)) ? { t: rcT(g[0], kademe(g[0])), ad: adBicim(metin), no: g[0] } : null;
   }
-  return g && cevabi(g[0]) ? { t: rcT(g[0], g[1]), ad: adBicim(metin), no: g[0] } : rcTek(kart, metin, k, H, cevabi);
+  return g && cevabi(g[0]) ? { t: rcT(g[0], kademe(g[0])), ad: adBicim(metin), no: g[0] } : rcTek(kart, metin, k, H, kademe);
 }
 // Sadece ön ad yazılınca ("Ali") o adı taşıyanların en bilineni sayılır. RC_TEK: ön adın özeti -> [numara, kademe, numara, kademe…], bilinenden nadire.
 // "Adı Ali olan" sorularında ad zaten soruda olduğu için soyadı da gerekir.
-function rcTek(kart, metin, k, H, cevabi) {
+function rcTek(kart, metin, k, H, kademe) {
   if (typeof RC_TEK === 'undefined' || /\s/.test(String(metin).trim()) || / adı \S+ olan /.test(kart.q)) return null; let l = RC_TEK[ozet(k)];
   if (!l && k.length > 5) dis: for (let i = 0; i <= k.length; i++) { const a = k.slice(0, i), b = k.slice(i + 1); if (i < k.length && (l = RC_TEK[ozet(a + b)])) break; for (const h of H) if (l = RC_TEK[ozet(a + h + k.slice(i))] || i < k.length && RC_TEK[ozet(a + h + b)]) break dis; }
-  let iyi = null; for (let i = 0; l && i < l.length; i += 2) if (cevabi(l[i])) { const t = rcT(l[i], l[i + 1]); if (!iyi || t < iyi.t) iyi = { t, ad: adBicim(metin), no: l[i] }; }
+  let iyi = null; for (let i = 0; l && i < l.length; i += 2) if (kademe(l[i])) { const t = rcT(l[i], kademe(l[i])); if (!iyi || t < iyi.t) iyi = { t, ad: adBicim(metin), no: l[i] }; }
   return iyi;
 }
 let hepsi = null; // elle yazılan kartların bütün cevapları (büyük paketteki on binlerce ad katılırsa sıradan yazım hataları da "başka cevap" sanılır)
